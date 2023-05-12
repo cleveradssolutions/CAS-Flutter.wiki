@@ -18,7 +18,6 @@
   - [Interstitial Ad](Interstitial-Ads)
   - [Rewarded Ad](Rewarded-Ads)
   - [App Return Ad](App-Return-Ads)
-  - [App Open Ad](App-Open-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global Settings](Global-Settings)
 - [Configuring Last Page Ad](Configuring-Last-Page-Ad)
