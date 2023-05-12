@@ -17,7 +17,7 @@ Each ad format has a callback to receive an `AdImpression` about the current imp
 The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
 ```dart
 @override
-void onImpression(AdStatusHandler? adStatusHandler) {
+void onImpression(AdImpression? adImpression) {
   // Get ad details using impression parameter
 }
 ```
@@ -30,7 +30,7 @@ double cpm = adStatusHandler.cpm;
 ```
 You can also check the precision estimate for the `cpm` value, as shown in the following example:
 ```dart
-PriceAccuracy precision = adStatusHandler.priceAccuracy);
+PriceAccuracy precision = adImpression.priceAccuracy);
 if (precision == PriceAccuracy.FLOOR) {
     // The value is minimum eCPM, obtained from the ad network waterfall configuration.
 } else if (precision == PriceAccuracy.BID) {
@@ -43,11 +43,11 @@ if (precision == PriceAccuracy.FLOOR) {
 ### Ad creative
 You can also retrieve information about the current ad (such as its mediated network and creative ID), and you will be able to report creative issues for that ad to our Ad review team.
 ```dart
-AdType placementType = adStatusHandler.adType;
-String? creativeId = adStatusHandler.creativeIdentifier;
-String networkName = adStatusHandler.newtork;
-String networkSDKVersion = adStatusHandler.versionInfo;
-String casUnitId = adStatusHandler.identifier;
+AdType placementType = adImpression.adType;
+String? creativeId = adImpression.creativeIdentifier;
+String networkName = adImpression.newtork;
+String networkSDKVersion = adImpression.versionInfo;
+String casUnitId = adImpression.identifier;
 ```
 
 > <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
@@ -56,8 +56,8 @@ String casUnitId = adStatusHandler.identifier;
 ### User ad summary 
 CAS count the number of ad impressions and the total revenue of all formats at the time of a new impression. 
 ```dart
-int totalImpressions = adStatusHandler.impressionDepth;
-double totalRevenue = adStatusHandler.lifeTimeRevenue;
+int totalImpressions = adImpression.impressionDepth;
+double totalRevenue = adImpression.lifeTimeRevenue;
 ```
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > Progress is saved between sessions until the user clears your app's data.
