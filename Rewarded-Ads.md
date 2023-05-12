@@ -68,7 +68,7 @@ class RewardedListener extends AdCallback {
   }
 
   @override
-  void onImpression(AdStatusHandler? adStatusHandler) {
+  void onImpression(AdImpression? adImpression) {
     // Called when ad is paid.
   }
 
