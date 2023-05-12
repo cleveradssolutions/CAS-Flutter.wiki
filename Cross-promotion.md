@@ -20,8 +20,3 @@ By default it is disabled. This setting is persisted across app sessions.
 ```dart
 CAS.setAnalyticsCollectionEnabled(true);
 ```
-
-***
-> 🔗 **Done! What’s Next?**  
->
-> - Read about [Advanced integration](Advanced-integration) to add more ad networks.
