@@ -51,7 +51,7 @@ bool adLoaded = manager.isRewardedAdReady();
 ## Ad Callback
 The `AdCallback` handles events related to displaying your Rewarded ad.
 ```dart
-class InterstitialListener extends AdCallback {
+class RewardedListener extends AdCallback {
   @override
   void onClicked() {
     // Called when ad is clicked
