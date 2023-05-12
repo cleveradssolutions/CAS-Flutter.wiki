@@ -19,6 +19,12 @@ If you haven't created an CAS account and registered an app yet, now's a great t
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 
+- Before the initialization, set the Flutter version you are using to build your app as below:
+
+```dart
+CAS.setFlutterVersion(YOUR_FLUTTER_VERSION);
+```
+
 ```dart
 import 'package:clever_ads_solutions/public/MediationManager.dart';
 import 'package:clever_ads_solutions/public/ManagerBuilder.dart';
@@ -34,6 +40,9 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     }
 
     void initialize() {
+      // Set your Flutter version
+      CAS.setFlutterVersion(YOUR_FLUTTER_VERSION);
+
       manager = CAS.buildManager()
        // Set initialization listener
        .withInitializationListener(InitializationListenerWrapper())
