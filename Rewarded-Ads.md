@@ -106,7 +106,7 @@ Sometimes a situation occurs when filling Rewarded ads is not enough, in this ca
 Interstitial Ads does not require to watch the video to the end, but the `AdCallback.onComplete()` event will be invoked in any case.  
 Disabled by default.  
 ```dart
-manager.allowInterstitialAdsWhenVideoCostAreLower(true);
+CAS.allowInterstitialAdsWhenVideoCostAreLower(true);
 ```
 
 ## Muted Ad sounds
