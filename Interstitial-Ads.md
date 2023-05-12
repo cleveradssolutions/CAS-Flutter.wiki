@@ -108,12 +108,12 @@ During interval after ad closed, display attempts will fire event `AdCallback.on
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```dart
-manager.setInterstitialInterval(interval);
+CAS.setInterstitialInterval(interval);
 ```
 
 If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
 ```dart
-manager.restartInterstitialInterval(interval);
+CAS.restartInterstitialInterval(interval);
 ``` 
 
 ## Muted Ad sounds
