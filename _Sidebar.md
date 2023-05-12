@@ -2,7 +2,7 @@
 - [Project Setup](Home) 
 - [Link the project](Link-the-project)
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
-- Include Android (Include-Android)
+- [Include Android](Include-Android)
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
