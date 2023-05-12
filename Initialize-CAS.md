@@ -23,6 +23,7 @@ If you haven't created an CAS account and registered an app yet, now's a great t
 import 'package:clever_ads_solutions/public/MediationManager.dart';
 import 'package:clever_ads_solutions/public/ManagerBuilder.dart';
 import 'package:clever_ads_solutions/public/AdTypes.dart';
+import 'package:clever_ads_solutions/public/InitializationListener.dart';
 
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
