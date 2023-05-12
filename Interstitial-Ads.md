@@ -115,6 +115,8 @@ If you need to wait for a period of time after the start of the app or after sho
 ```dart
 CAS.restartInterstitialInterval(interval);
 ``` 
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
 ## Muted Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
