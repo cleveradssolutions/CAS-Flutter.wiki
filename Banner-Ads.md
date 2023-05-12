@@ -97,7 +97,7 @@ class BannerListener extends AdViewListener {
   }
 
   @override
-  void onImpression(AdStatusHandler? adStatusHandler) {
+  void onImpression(AdImpression? adImpression) {
     // Called when the ad view did present for user with `AdMetaData` about the impression.
   }
 
