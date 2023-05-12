@@ -48,7 +48,7 @@ class LoadCallback extends AdLoadCallback {
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```java
-boolean adLoaded = manager.isInterstitialReady();
+bool adLoaded = manager.isInterstitialReady();
 ```
 
 ## Ad Callback
