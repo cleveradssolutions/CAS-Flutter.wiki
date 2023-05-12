@@ -13,8 +13,8 @@ The Integration Helper tool reviews everything, including ad networks you may ha
 ## Debug log mode
 The enabled Debug Mode will display a lot of useful information for debugging about the states of the SDK with log tag `CAS`.    
 Disabled by default. Disabling Debug Mode may improve application performance. 
-```java
-CAS.getSettings().setDebugMode(true);
+```dart
+CAS.setDebugMode(true);
 ```
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
