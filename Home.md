@@ -32,4 +32,4 @@ clever_ads_solutions: path: YOUR_PATH_TO_FOLDER/
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - [Configuring native SDK](Configuring-SDK)
+> - [Link the project](Link-the-project)
