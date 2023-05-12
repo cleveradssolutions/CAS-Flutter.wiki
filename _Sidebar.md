@@ -20,7 +20,6 @@
   - [App Return Ad](App-Return-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global Settings](Global-Settings)
-- [Configuring Last Page Ad](Configuring-Last-Page-Ad)
   
 ## Test Your Integration
 - [Enabling test ads](Enabling-test-ads)
