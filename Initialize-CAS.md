@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [configure SDK](Configuring-SDK).
+> Make sure you have correctly [Project Setup](Home).
 
 - [Initialize MediationManager](#initialize-mediationmanager)
 - [Ads processing](#ads-processing)
