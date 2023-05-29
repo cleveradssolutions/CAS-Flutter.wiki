@@ -11,16 +11,16 @@ Such solutions do not require you to add each network adapter separately in depe
 Add one of the following `dependencies` of the standard Clever Ads Solution to your `android/app/build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation 'com.cleveradssolutions:cas:3.1.6'
+implementation 'com.cleveradssolutions:cas:3.1.7'
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation 'com.cleveradssolutions:cas-families:3.1.6' 
+implementation 'com.cleveradssolutions:cas-families:3.1.7' 
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
 ```gradle
-implementation 'com.cleveradssolutions:cas-sdk:3.1.6' 
+implementation 'com.cleveradssolutions:cas-sdk:3.1.7' 
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
@@ -65,14 +65,14 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
 ## Certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:google:22.0.0.0'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:google:22.1.0.0'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.7.1.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.3.0.1'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.8.0.10'    // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.7.4'        // Kidoz
   implementation 'com.cleveradssolutions:superawesome:9.0.2.0' // SuperAwesome
   implementation 'com.cleveradssolutions:vungle:6.12.1.3'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.9.0.0'    // AppLovin
+  implementation 'com.cleveradssolutions:applovin:11.10.0.0'    // AppLovin
   implementation 'com.cleveradssolutions:inmobi:10.1.4.0'      // InMobi
   implementation 'com.cleveradssolutions:chartboost:9.3.0.0'   // Chartboost
 ```
@@ -81,7 +81,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 ```gradle
   implementation 'com.cleveradssolutions:facebook:6.14.0.0'    // Meta Audience Network
   implementation 'com.cleveradssolutions:mytarget:5.16.5.0'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.4.41.0'  // Mintegral
+  implementation 'com.cleveradssolutions:mintegral:16.4.41.2'  // Mintegral
   implementation 'com.cleveradssolutions:pangle:5.1.1.0'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:13.0.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:25.7.0.0'      // Yandex Ads
