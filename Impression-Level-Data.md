@@ -27,6 +27,7 @@ Use the `cpm` property to get a revenue estimate for the current impression.
 The value of the `cpm` property is Cost Per Mille estimated impressions. To earn per impression revenue, follow these steps: 
 ```dart
 double cpm = adStatusHandler.cpm;
+double revenue = cpm / 1000;
 ```
 You can also check the precision estimate for the `cpm` value, as shown in the following example:
 ```dart
