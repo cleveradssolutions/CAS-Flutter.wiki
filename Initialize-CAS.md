@@ -58,7 +58,11 @@ class CleverAdsSolutionsDemoScript
 
 class InitializationListenerWrapper extends InitializationListener {
   @override
-  void onCASInitialized(bool success, String error) {
+  void onCASInitialized(InitConfig initialConfig) {
+    String error = initialConfig.error;
+    String countryCode = initialConfig.countryCode;
+    bool isTestMode = initialConfig.isTestMode;
+    bool isConsentRequired = initialConfig.isConsentRequired;
   }
 }
 ```
