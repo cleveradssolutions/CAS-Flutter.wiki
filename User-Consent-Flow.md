@@ -75,6 +75,12 @@ ConsentFlow flow = CAS.buildConsentFlow();
     flow.withDismissListener(new DismissListenerWrapper());
     flow.withPrivacyPolicy("https://url_to_privacy_policy");
     flow.show();
+
+class DismissListenerWrapper extends OnDismissListener {
+  @override
+  onConsentFlowDismissed(int status) {
+  }
+}
 ```
 If you need to perform any actions after the user has made a choice the dialog, place that logic in the `OnDismissListener`.
 
