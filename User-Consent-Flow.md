@@ -25,17 +25,17 @@ The automatic ask for consent from the user introduced in CAS 3.0. To get consen
 
 The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
 ```dart
-manager = CAS.buildManager()
-       // Set initialization listener
-       .withInitializationListener(InitializationListenerWrapper())
-
+ManagerBuilder builder = CAS.buildManager();
+builder.withInitializationListener(new InitializationListenerWrapper());
+builder.initialize();
+    
 class InitializationListenerWrapper extends InitializationListener {
   @override
-  void onCASInitialized(bool success, String error) {
-     // The user completes the flow here
-     // UserConsent status = CAS.getUserConsentStatus();
-
-     // Initialize other 3rd-party SDKs
+  void onCASInitialized(InitConfig initialConfig) {
+    String error = initialConfig.error;
+    String countryCode = initialConfig.countryCode;
+    bool isTestMode = initialConfig.isTestMode;
+    bool isConsentRequired = initialConfig.isConsentRequired;
   }
 }
 ```
@@ -47,10 +47,8 @@ Don't forget to apply the configuration by calling the `builder.initialize()` fu
 ### Privacy Policy URL
 One requirement of the consent dialog is to provide the user with a link to the Privacy Policy.  
 To add a link to the Privacy policy, create CAS Manager `withConsentFlow()`:
-```kotlin
-builder.withConsentFlow(
-    ConsentFlow(privacyPolicy: "https://url_to_privacy_policy")
-)
+```dart
+builder.withConsentFlow(CAS.buildConsentFlow().withPrivacyPolicy("https://url_to_privacy_policy"));
 ```
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
@@ -66,10 +64,19 @@ builder.withConsentFlow(
 ### Disable flow
 CAS consent flow is enabled by default. You can disable the consent flow by building CAS Manager `withConsentFlow()`:
 ```dart
-builder.withConsentFlow(
-    ConsentFlow(isEnabled: false)
+builder.withConsentFlow( CAS.buildConsentFlow().disableFlow() );
 )
 ```
+
+## Manual consent flow
+You can use the `show()` method on the `ConsentFlow` instance to present the dialog.
+```dart
+ConsentFlow flow = CAS.buildConsentFlow(); 
+    flow.withDismissListener(new DismissListenerWrapper());
+    flow.withPrivacyPolicy("https://url_to_privacy_policy");
+    flow.show();
+```
+If you need to perform any actions after the user has made a choice the dialog, place that logic in the `OnDismissListener`.
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  
