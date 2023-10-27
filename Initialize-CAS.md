@@ -30,6 +30,7 @@ import 'package:clever_ads_solutions/public/MediationManager.dart';
 import 'package:clever_ads_solutions/public/ManagerBuilder.dart';
 import 'package:clever_ads_solutions/public/AdTypes.dart';
 import 'package:clever_ads_solutions/public/InitializationListener.dart';
+import 'package:clever_ads_solutions/CAS.dart';
 
 class CleverAdsSolutionsDemoScript
 {
