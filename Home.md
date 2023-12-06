@@ -1,7 +1,8 @@
 :zap: Prerequisites:
 - Flutter 1.20.0+
 - Android Minimum API Level: 21
-- Android Target API Level: 33
+- iOS Minimum version: 13
+- XCode 14.3 or higher
 
 ## Add the CAS package to Your Project
 There are 3 options of adding the CAS Flutter plugin to your project
@@ -16,10 +17,10 @@ flutter pub add clever_ads_solutions
 Add the clever_ads_solution definition to your pubspec.yaml file:
 
 ```
-clever_ads_solutions: ^0.1.0
+clever_ads_solutions: ^0.2.0
 ```
 
-![image](https://github.com/cleveradssolutions/CAS-Flutter/assets/35201664/d380dba6-6653-4cc4-adb9-aa657b8164d1)
+![image](https://github.com/cleveradssolutions/CAS-Flutter/assets/35201664/4d75419f-98a4-4fb0-aa2f-5546f0037ff3)
 
 ### Option 3 Manual Integration
 1. Download latest [clever_ads_solutions](https://github.com/cleveradssolutions/CAS-Flutter/releases/latest)
