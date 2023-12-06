@@ -119,14 +119,13 @@ Change the banner position on screen using the following method:
 view.setBannerPosition(AdPosition.TopCenter);
 ```
 
-Use the `setBannerPositionWithOffset(AdPosition, x, y)` for greater control over where a AdView is placed on screen than what's offered by `AdPosition` values.
+Use the `setBannerPosition(AdPosition, x, y)` for greater control over where a AdView is placed on screen than what's offered by `AdPosition` values.
 ```dart
-adView.setBannerPositionWithOffset(AdPosition.TopCenter, xOffsetInDP, yOffsetInDP);
+adView.setBannerPositionWithOffset(xOffsetInDP, yOffsetInDP);
 ```
-The top-left corner of the AdView will be positioned at the `x` and `y` values passed to the method, where the origin is the top-left of the screen.  
-The coordinates on the screen are determined not in pixels, but in Density-independent Pixels(DP).  
-
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> The top-left corner of the AdView will be positioned at the `x` and `y` values passed to the method, where the origin is the top-left of the screen.  
+The coordinates on the screen are determined not in pixels, but in Density-independent Pixels(DP).  
 > When the ad view is positioned using coordinates, the `adView.position` == `AdPosition.TopLeft`.
 
 ## Ad Refresh rate
