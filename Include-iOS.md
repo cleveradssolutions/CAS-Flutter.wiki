@@ -1,6 +1,6 @@
 [Advanced integration]: Advanced-integration
 
-[CAS Base]: https://cleveradssolutions.com
+[CAS Base]: https://cas.ai
 [casNotes]: https://github.com/cleveradssolutions/CAS-iOS/releases
 [Google Ads]: https://admob.google.com/home
 [amNotes]: https://developers.google.com/admob/ios/rel-notes
@@ -56,7 +56,7 @@ ruby casconfig.rb CASID
 > In most cases, a CASID is the same as your app store ID.  
 > You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.  
 > 
-> If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cleveradssolutions.com  
+> If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cas.ai
 > If you just want to experiment or test the SDK, you can skip the configuration your project.
 
 Check the additional features of the script by running the command:
