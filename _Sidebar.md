@@ -7,6 +7,7 @@
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Include iOS](Include-iOS)
+  - [AppStore data disclosure](AppStore-data-disclosure )
 - [Cross Promotion](Cross-promotion) 
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
