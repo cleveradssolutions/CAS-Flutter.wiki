@@ -1,11 +1,11 @@
 ## Integration
 - [Project Setup](Home) 
-- [Link the project](Link-the-project)
-- [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Include Android](Include-Android)
+  - [Link the project](Link-the-project)
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+  - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Include iOS](Include-iOS)
   - [AppStore data disclosure](AppStore-data-disclosure )
 - [Cross Promotion](Cross-promotion) 
