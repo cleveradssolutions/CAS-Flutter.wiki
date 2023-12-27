@@ -195,7 +195,6 @@ pod update
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
-  pod 'CleverAdsSolutions-SDK/BidMachine', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
