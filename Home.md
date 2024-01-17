@@ -11,7 +11,6 @@ There are 3 options of adding the CAS Flutter plugin to your project
 
 ```
 flutter pub add clever_ads_solutions
-
 ```
 
 ### Option 2 Update pubspec.yaml file
