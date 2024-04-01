@@ -37,7 +37,7 @@
 [bmNotes]: https://docs.bidmachine.io/docs/ios-changelog
 
 :zap: Prerequisites:
-- Xcode 14.3 or higher
+- Xcode 15.1 or higher
 - Target iOS 13.0 or higher
 
 ***
@@ -81,7 +81,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.5.5'
+$casVersion = '~> 3.6.0'
 ```
 
 > [!NOTE]  
