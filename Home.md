@@ -17,10 +17,10 @@ flutter pub add clever_ads_solutions
 Add the clever_ads_solution definition to your pubspec.yaml file:
 
 ```
-clever_ads_solutions: ^0.2.4
+clever_ads_solutions: ^0.3.0
 ```
 
-![image](https://github.com/cleveradssolutions/CAS-Flutter/assets/35201664/15e587e2-f9fb-44a9-bfd9-d7908070f6eb)
+![image](https://github.com/cleveradssolutions/CAS-Flutter/assets/35201664/44ff64bd-f246-4be6-9c20-565606d14858)
 
 ### Option 3 Manual Integration
 1. Download latest [clever_ads_solutions](https://github.com/cleveradssolutions/CAS-Flutter/releases/latest)
