@@ -48,8 +48,11 @@ Widget build(BuildContext context) {
 To get ad availability or force load next add, you could pass key to widget and call `key.currentState.loadNextAd()` or `key.currentState.isAdReady()`.
 
 To get lifecycle events of ad, you could extend `AdViewListener` class and pass it to `listener` prop.
+
 To disable autoload, simply pass `false` to `isAutoloadEnabled` prop.
+
 If you want to use custom refresh interval, just pass seconds to `refreshInterval` prop.
+
 To change size, set value of `AdSize` enum to widget `size` property.
 
 # Imperative way
