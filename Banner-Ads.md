@@ -30,6 +30,27 @@ This guide shows you how to integrate banner ads from CAS into a Flutter app. In
 
 # Declarative way
 
+Since 3.6.0 version, you could use Banner Ad as widget in your tree:
+
+```dart
+@override
+Widget build(BuildContext context) {
+    return BannerView(
+      key: _bannerViewKey,
+      size: AdSize.Banner,
+      isAutoloadEnabled: true,
+      refreshInterval: 20,
+      listener: new BannerListener(size: AdSize.Banner),
+    );
+}
+```
+
+To get ad availability or force load next add, you could pass key to widget and call `key.currentState.loadNextAd()` or `key.currentState.isAdReady()`.
+To get lifecycle events of ad, you could extend `AdViewListener` class and pass it to `listener` prop.
+To disable autoload, simply pass `false` to `isAutoloadEnabled` prop.
+If you want to use custom refresh interval, just pass seconds to `refreshInterval` prop.
+To change size, set value of `AdSize` enum to widget `size` property.
+
 # Imperative way
 
 Get the ad view interface for specific `AdSize`:
