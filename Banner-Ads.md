@@ -28,6 +28,10 @@ This guide shows you how to integrate banner ads from CAS into a Flutter app. In
 
 >❕ Typically, Smart Banners on phones have a `Banner` size. Or on tablets a `Leaderboard` size.
 
+# Declarative way
+
+# Imperative way
+
 Get the ad view interface for specific `AdSize`:
 ```dart
 CASBannerView view = manager.getAdView(AdSize.Banner);
