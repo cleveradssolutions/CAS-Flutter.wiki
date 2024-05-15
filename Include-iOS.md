@@ -81,7 +81,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.6.0'
+$casVersion = '~> 3.7.2'
 ```
 
 > [!NOTE]  
