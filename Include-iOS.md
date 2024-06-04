@@ -20,8 +20,6 @@
 [imNotes]: https://github.com/InMobi/sdk-sample-code-ios/blob/master/CHANGELOG.md
 [AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
 [metaNotes]: https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog
-[MyTarget]: https://target.my.com
-[mtNotes]: https://target.my.com/help/partners/mob/ioshistory/en
 [Mintegral]: https://www.mintegral.com
 [minNotes]: http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-ios&lang=en
 [Pangle]: https://www.pangleglobal.com
@@ -33,8 +31,6 @@
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 [Bigo]: https://www.adsbigo.com
 [bigoNotes]: https://www.bigossp.com/guide/sdk/ios/version
-[BidMachine]: https://bidmachine.io
-[bmNotes]: https://docs.bidmachine.io/docs/ios-changelog
 
 :zap: Prerequisites:
 - Xcode 15.1 or higher
@@ -81,7 +77,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.7.2'
+$casVersion = '~> 3.7.3'
 ```
 
 > [!NOTE]  
@@ -188,7 +184,6 @@ pod update
 ```
 
 > [!NOTE]  
->  - The MyTarget is focused only on the CIS region.
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
