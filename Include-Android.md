@@ -11,16 +11,16 @@ Such solutions do not require you to add each network adapter separately in depe
 Add one of the following `dependencies` of the standard Clever Ads Solution to your `android/app/build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation("com.cleveradssolutions:cas:3.7.2")
+implementation("com.cleveradssolutions:cas:3.7.3")
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation("com.cleveradssolutions:cas-families:3.7.2")
+implementation("com.cleveradssolutions:cas-families:3.7.3")
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
 ```gradle
-implementation("com.cleveradssolutions:cas-sdk:3.7.2")
+implementation("com.cleveradssolutions:cas-sdk:3.7.3")
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
@@ -67,7 +67,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```groovy
-  implementation("com.cleveradssolutions:ironsource:8.0.0.0")   // IronSource
+  implementation("com.cleveradssolutions:ironsource:8.1.0.0")   // IronSource
   implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.11.3.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
@@ -85,13 +85,12 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.7.31.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.4.3.0")    // AppLovin
+  implementation("com.cleveradssolutions:mintegral:16.7.41.0")  // Mintegral
+  implementation("com.cleveradssolutions:applovin:12.5.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:5.9.0.4")       // Pangle
+  implementation("com.cleveradssolutions:pangle:5.9.0.6")       // Pangle
   implementation("com.cleveradssolutions:yandex:27.0.1.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.7.2.0")         // Bigo
-  implementation("com.cleveradssolutions:mytarget:5.20.1.0")    // MyTarget
+  implementation("com.cleveradssolutions:bigo:4.7.4.0")         // Bigo
 ```
 
 > [!NOTE]  
@@ -106,9 +105,9 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```groovy
-  implementation("com.cleveradssolutions:startio:4.11.5.1")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.3.6.0")        // Madex
-  implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
+  implementation("com.cleveradssolutions:startio:4.11.5.2")     // StartIO
+  implementation("com.cleveradssolutions:madex:1.4.0.0")        // Madex
+  implementation("com.cleveradssolutions:hyprmx:6.4.0.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
