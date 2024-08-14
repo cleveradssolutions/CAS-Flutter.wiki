@@ -77,7 +77,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.7.3'
+$casVersion = '~> 3.9.2'
 ```
 
 > [!NOTE]  
@@ -166,15 +166,14 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
 
   # The following ad pods do NOT provide monetization 
   # for Children audience.
-  pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion
-  pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
-  pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
-  pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
-  pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
-
-  # The following ad pods do NOT provide monetization 
-  # in COPPA protected regions
-  pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
+  pod 'CleverAdsSolutions-SDK/AppLovin', $cas_version
+  pod 'CleverAdsSolutions-SDK/YandexAds', $cas_version
+  pod 'CleverAdsSolutions-SDK/Pangle', $cas_version
+  pod 'CleverAdsSolutions-SDK/AudienceNetwork', $cas_version
+  pod 'CleverAdsSolutions-SDK/Bigo', $cas_version
+  pod 'CleverAdsSolutions-SDK/CASExchange', $cas_version
+  pod 'CleverAdsSolutions-SDK/StartIO', $cas_version
+  pod 'CleverAdsSolutions-SDK/HyprMX', $cas_version
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
@@ -182,18 +181,23 @@ pod update
 ```
 
 > [!NOTE]  
+> - The Yandex Ads do NOT provide monetization in COPPA protected regions.
+> - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
+
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
-  pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
-  pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
+  pod 'CleverAdsSolutions-SDK/Ogury', $cas_version
+  pod 'CleverAdsSolutions-SDK/LoopMe', $cas_version
+  pod 'CleverAdsSolutions-SDK/Madex', $cas_version
+  pod 'CleverAdsSolutions-SDK/Smaato', $cas_version
 ```
 
 > [!NOTE]  
-> - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
+> - The Madex is focused on the CIS region only.
 > - The Smaato is support Banner ads only.
 
 ***
