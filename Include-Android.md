@@ -19,8 +19,10 @@
 > Make sure you have correctly [setup the project](Home).
 ***
 
+- [Add CAS SDK](#add-cas-sdk)
 - [Add Ads Solution](#add-ads-solution)
-- [Advanced integration](#advanced-integration)
+- [Google Advertising Identifier](#google-advertising-identifier)
+- [Optional permissions](#optional-permissions)
 ***
 
 | Prerequisites       |    |
@@ -101,11 +103,8 @@ The following permissions are not required for our SDK or 3rd-party SDKs to func
 ***
 > 🔗 **Done! What’s Next?**  
 >
-> - [Link the project](Link-the-project) with CAS service
-> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
 > - Follow additional steps to integrate some ad networks if used:
-  >   - [Google AdMob](Additional-Google-AdMob-steps)
   >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   >   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
-> - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
-> - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
+> - Read about [Advanced integration](Include-Android-Advanced) to add more ad networks.
+> - Get started implementation with [Initialize CAS](Initialize-CAS)
