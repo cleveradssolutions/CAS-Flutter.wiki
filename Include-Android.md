@@ -1,121 +1,102 @@
+[Google Ads]: https://admob.google.com/home
+[Unity Ads]: https://unity.com/solutions/unity-ads
+[IronSource]: https://www.ironsrc.com
+[Kidoz]: https://kidoz.net
+[SuperAwesome]: https://www.superawesome.com
+[LiftoffMonetize]: https://liftoff.io
+[AppLovin]: https://www.applovin.com
+[InMobi]: https://www.inmobi.com
+[AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
+[MyTarget]: https://target.my.com
+[Mintegral]: https://www.mintegral.com
+[Pangle]: https://www.pangleglobal.com
+[Yandex Ads]: https://yandex.com/dev/mobile-ads
+[Chartboost]: https://www.chartboost.com
+[DTExchange]: https://www.digitalturbine.com
+[Bigo]: https://www.adsbigo.com
+
 > :zap: Before you start  
 > Make sure you have correctly [setup the project](Home).
 ***
 
 - [Add Ads Solution](#add-ads-solution)
 - [Advanced integration](#advanced-integration)
+***
+
+| Prerequisites       |    |
+|---------------------|----|
+| Minimum SDK version | 23 |
+| Compile SDK version | 34 |
+
+## Add CAS SDK
+The CAS SDK provide a Gradle Plugin to simplify and automate certain integration steps.
+Our plugin will automatically add mediated network dependencies to your project, which you configure in an `cas` block.
+
+In your Android module Gradle file (usually `<project>/android/app/build.gradle`), add the CAS services plugin inside the `plugins` block.
+```groovy
+plugins {
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.7"
+}
+
+cas {
+    // Plugin configuration
+}
+```
+
+> [!NOTE]  
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)
 
 ## Add Ads Solution
-Clever Ads Solutions provide ready-made solutions for you to choose from.  
-Such solutions do not require you to add each network adapter separately in dependencies.  
-Add one of the following `dependencies` of the standard Clever Ads Solution to your `android/app/build.gradle` file.
-- An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
-```gradle
-implementation("com.cleveradssolutions:cas:3.9.2")
-```
-- A **Families Ads Solutions** designed for applications tagged at a children's audience.  
-The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
-```gradle
-implementation("com.cleveradssolutions:cas-families:3.9.2")
-```
-- A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
-```gradle
-implementation("com.cleveradssolutions:cas-sdk:3.9.2")
-```
+CAS is a mediation platform that requires selecting desired ad networks for monetizing your application.
 
-In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
+You can choose one of the ready-made solutions or integrate each adapter separately. Such solutions do not require you to add each network adapter separately.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Flutter?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Flutter/subscription)   
+If you already know what to expect from ad networks and are ready to select the set of adapters yourself, after completing the steps on this page, please refer to the Advanced Integration page. Or consult your account manager for assistance.
 
-| Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
-|:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
-| [CAS Base] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][casNotes] |
-| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
-| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
-| [IronSource] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
-| [AdColony] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][acNotes] |
-| [Kidoz] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
-| [SuperAwesome] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
-| [Vungle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
-| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [Meta AN] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
-| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
-| [Tapjoy] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][tjNotes] |
-| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
-| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][cbNotes] |
-| [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][dtNotes] |
+Add one of the following lines of the standard Clever Ads Solution to module `build.gradle` file.
+### An Optimal Ads Solution
+Contains a number of stable ads networks that are recommended for use in most applications:  
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
-
-## Advanced integration
-Advanced integration makes it possible to choose any variations of mediation networks.  
-Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `android/app/build.gradle` file.  
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Adapter versions are updated frequently and you should use the latest versions.  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Flutter?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Flutter/subscription) 
-
-All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
-## Certified ad SDKs of Google Designed for Families
-The ad SDKs listed below are available for monetization to everyone.  
-Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```groovy
-  implementation("com.cleveradssolutions:ironsource:8.2.1.1")   // IronSource
-  implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.12.1.0")       // Unity Ads
-  implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
-  implementation("com.cleveradssolutions:superawesome:9.4.0.0") // SuperAwesome
-  implementation("com.cleveradssolutions:vungle:7.4.0.1")       // LiftoffMonetize
-  implementation("com.cleveradssolutions:inmobi:10.7.5.0")      // InMobi
-  implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.3.0.0")        // DT Exchange
+cas {
+    includeOptimalAds = true
+}
 ```
-
-> [!NOTE]  
->  - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
->  - To increase revenue from Google Ads or Unity Ads monetization, you need to add a dependency on the IronSource adapter.
-
-## Other ad SDKs 
-The ad SDKs listed below are available for monetization to everyone.
-```groovy
-  implementation("com.cleveradssolutions:mintegral:16.8.11.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.6.0.0")    // AppLovin
-  implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:6.1.0.7")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.2.0.2")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.9.0.0")         // Bigo
-  implementation("com.cleveradssolutions:startio:5.0.2.0")      // StartIO
-  implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
-```
-
-> [!NOTE]  
-> - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
-> - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
-> - The MyTarget is focused only on the CIS region.
-> - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
-
-## Closed beta ad SDKs
 
 > [!WARNING]  
-> Access to the monetization of the beta ad sources is closed.  
-> If you would like to monetize by one of these ad sources, please contact your account manager.
+> Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps).
+
+### A Families Ads Solution
+Designed for applications tagged at a children's audience and fully compatible with the [Google Play Families Policies](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en). Contains:  
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 
 ```groovy
-  implementation("com.cleveradssolutions:ogury:5.8.0.0")        // Ogury
-  implementation("com.cleveradssolutions:loopme:9.0.5.0")       // LoopMe
-  implementation("com.cleveradssolutions:madex:1.5.1.1")        // Madex
-  implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
+cas {
+    includeFamiliesAds = true
+}
+```
+
+## Google Advertising Identifier
+The [Advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en) is a unique, user-resettable, and user-deletable ID for advertising, provided by Google Play services.
+
+```groovy
+cas {
+    useAdvertisingId = true
+}
 ```
 
 > [!NOTE]  
-> - The Madex is focused on the CIS region only. Permission to access geolocation is already enabled in the SDK. Read more about [Geolocation data collection](https://madex.gitbook.io/madex-documentation/android-sdk/installing-and-configuring-the-sdk#geolocation-data-collection)
-> - The Smaato is support Banner ads only.
+> Your must define `cas.useAdvertisingId = false`
+> - If the target audience for app only includes children as described in the [Families Policy](https://support.google.com/googleplay/android-developer/answer/9893335?sjid=10683822576513227860-EU)
+> - If app are building for devices that do not utilize Google Play Services, skip this step. For example Amazon or Huawei.
+
+## Optional permissions
+The following permissions are not required for our SDK or 3rd-party SDKs to function, but including them in your `AndroidManifest.xml` may result in improved eCPM and user experience.
+```xml
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+```
 
 ***
 > 🔗 **Done! What’s Next?**  
