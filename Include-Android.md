@@ -46,7 +46,7 @@ cas {
 ```
 
 > [!NOTE]  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Flutter?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Flutter/subscription)
 
 ## Add Ads Solution
 CAS is a mediation platform that requires selecting desired ad networks for monetizing your application.

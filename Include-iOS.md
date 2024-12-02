@@ -26,7 +26,7 @@ Your project requires additional configurations that can be performed automatica
 2. Place the script in directory with the app `.xcodeproj`
 3. Open the terminal window and run command:
    ```
-   cd into/your/project/folder
+   cd into/your/project/folder/ios
    ```
 4. Run ruby script:
    ```
@@ -37,7 +37,7 @@ Your project requires additional configurations that can be performed automatica
 <summary>What is CAS ID?</summary>
 
 In most cases, a CASID is the same as your app store ID.  
-You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.
+You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.
 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cas.ai  
 If you just want to experiment or test the SDK, you can skip the configuration your project.
@@ -77,7 +77,7 @@ The CAS framework are not yet available on Swift Package Manager.
 For projects where you cannot use CocoaPods during Xcode build, you need to manually collect all frameworks from the CAS Pods dependencies and add them to the project. Our script, which can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20PodFrameworks), will assist you with this process.
 
 ### 1. Open Podfile
-The `Podfile` is a specification that describes the dependencies of the targets of one or more Xcode projects. You could use a `pod init` command to create the `Podfile` with smart defaults.
+The `Podfile` is a specification that describes the dependencies of the targets of one or more Xcode projects. You could use a `pod init` command to create the `Podfile` with smart defaults.
 
 ### 2. Add Podfile header
 ```ruby
@@ -92,7 +92,7 @@ $cas_version = '~> 3.9.7'
 Make sure there are no other `use_frameworks!` line declarations in the Podfile.
 
 > [!NOTE]  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Flutter?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Flutter/subscription)
 
 ### 3. Add pods to your app's target
 ```ruby
@@ -135,7 +135,7 @@ The families ads solution is NOT intended for apps in [Apple Kids Category](Appl
 ### 6. Install pods to the project
 Open the terminal window and run:
 ```
-cd into/your/project/folder
+cd into/your/project/folder/ios
 ```
 Run pod install with repo update:
 ```
