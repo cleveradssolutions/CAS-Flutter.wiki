@@ -2,12 +2,13 @@
 - [Project Setup](Home)
 - [Include Android](Include-Android)
   - [Advanced integration](Include-Android-Advanced)
-  - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
   - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Include iOS](Include-iOS)
   - [Advanced integration](Include-iOS-Advanced)
   - [AppStore data disclosure](AppStore-data-disclosure)
+- Additional Network Steps
+  - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
 ## Implementation
