@@ -1,113 +1,88 @@
 > :zap: Before you start  
 > Make sure you have correctly [Initialize SDK](Initialize-CAS). 
-
-- [Ad size](#ad-size)
-  - [Adaptive Banners](#adaptive-banners)
-- [Load an Ad](#load-an-ad)
-- [Ad Availability](#ad-availability)
-- [Display the Ad](#display-the-ad)
-- [Ad events](#ad-events)
-- [Ad position](#ad-position)
-- [Current rect in pixels](#current-rect-in-pixels)
-- [Ad refresh rate](#ad-refresh-rate)
-- [Free ad memory](#free-ad-memory)
 ***
 
-Banner ads are rectangular image or text ads that occupy a spot on screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.  
+- [Add to the widget tree](#add-to-the-widget-tree)
+- [Ad size](#ad-size)
+  - [Adaptive banners](#adaptive-banners)
+- [Ad events](#Ad-events)
+- [Autoload Banner Ad](#Autoload-Banner-Ad)
+- [Load Banner Ad](#Load-Banner-Ad)
+- [Banner refresh rate](#Banner-refresh-rate)
+- [Check Ad Availability](#Check-Ad-Availability)
+- [Sample use case](#Sample-use-case)
+***
 
-This guide shows you how to integrate banner ads from CAS into a Flutter app. In addition to code snippets and instructions, it also includes information about sizing banners properly.  
+Banner ads occupy a spot within an app's layout, either at the top or bottom of the device screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.
 
-## Ad size
-| Size in dp (WxH) |      Description     |    Availability    |  AdSize |
-|:----------------:|:--------------------:|:------------------:|:----------------:|
-|      320x50      |    Standard Banner   | Phones and Tablets |      Banner      |
-|      728x90      |    IAB Leaderboard   |       Tablets      |    Leaderboard   |
-|      300x250     | IAB Medium Rectangle | Phones and Tablets | MediumRectangle |
-| Adaptive | Adaptive banner | Phones and Tablets | AdaptiveBanner |
-| 320x50 or 728x90 | Smart Banner | Phones and Tablets | SmartBanner |
+This guide shows you how to integrate banner ads from CAS into a Flutter app. Banner ads are displayed in `BannerWidget` objects from module `CleverAdsSolutions`, so the first step toward integrating banner ads is to include a `BannerWidget` in your view hierarchy. This is typically done either with the widget tree.
 
->❕ Typically, Smart Banners on phones have a `Banner` size. Or on tablets a `Leaderboard` size.
-
-# Declarative way
-
-Since 3.6.0 version, you could use Banner Ad as widget in your tree:
+## Add to the widget tree
+The first step toward displaying a banner is to place `BannerWidget` in the  widget tree where you'd like to display it. The easiest way to do this is to add one to the desired part of your widget layout. Here's an example showing how to add a `BannerWidget` in a Flutter application:
 
 ```dart
+final GlobalKey<BannerWidgetState> _bannerKey = GlobalKey();
+
 @override
 Widget build(BuildContext context) {
-    return BannerView(
-      key: _bannerViewKey,
-      size: AdSize.Banner,
-      isAutoloadEnabled: true,
-      refreshInterval: 20,
-      listener: new BannerListener(size: AdSize.Banner),
-    );
+  return BannerWidget(
+    key: _bannerKey,
+    size: AdSize.banner,
+    isAutoloadEnabled: true,
+    refreshInterval: 30,
+    listener: BannerListener(),
+  );
 }
 ```
 
-To get ad availability or force load next add, you could pass key to widget and call `key.currentState.loadNextAd()` or `key.currentState.isAdReady()`.
+Note the following attributes:
+- `key` - Set the key to access the widget's state.
+- `size` - Set the ad size you'd like to use.\
+See the banner size section below for details.
 
-To get lifecycle events of ad, you could extend `AdViewListener` class and pass it to `listener` prop.
+## Ad size
+| Size in dp (WxH) |     Description      |    Availability    |           AdSize            |
+|:----------------:|:--------------------:|:------------------:|:---------------------------:|
+|      320x50      |   Standard Banner    | Phones and Tablets |           banner            |
+|      728x90      |   IAB Leaderboard    |      Tablets       |         leaderboard         |
+|     300x250      | IAB Medium Rectangle | Phones and Tablets |       mediumRectangle       |
+| 320x50 or 728x90 |     Smart Banner     | Phones and Tablets |      getSmartBanner()       |
+| Full width x ≥32 |    Inline banner     | Phones and Tablets |      getInlineBanner()      |
+|     Adaptive     |   Adaptive banner    | Phones and Tablets |     getAdaptiveBanner()     |
+|     Adaptive     |   Adaptive banner    | Phones and Tablets | getAdaptiveBannerInScreen() |
 
-To disable autoload, simply pass `false` to `isAutoloadEnabled` prop.
+> ❕Typically, Smart Banners on phones have a `banner` size. Or on tablets a `leaderboard` size.
 
-If you want to use custom refresh interval, just pass seconds to `refreshInterval` prop.
-
-To change size, set value of `AdSize` enum to widget `size` property.
-
-# Imperative way
-
-Get the ad view interface for specific `AdSize`:
-```dart
-CASBannerView view = manager.getAdView(AdSize.Banner);
-```
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> If a view for specific size has already been created then a reference to it will be returned without creating a new one.  
-
-
-### Adaptive banners 
+### Adaptive banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
-- The height of adaptive banners cannot be less than 50 dp and more than 250 dp.  
-- The width of adaptive banners cannot be less than 300 dp.  
-- The adaptive banners use fixed aspect ratios instead of fixed heights.
 
-> ⭐ After changing the screen orientation, the width of the banner changes automatically to the current screen width. This will destroy the current ad content and load a new one.
+When implementing adaptive banners in your app, keep the following points in mind:
+- The adaptive banner sizes are designed to work best when using the full available width. In most cases, this will be the full width of the screen of the device in use. Be sure to take into account applicable safe areas.
+- The height is never larger than the lesser of 15% of the device's height or 90 density independent pixels and never smaller than 50 density independent pixels.
+- The width cannot be less than 300 density independent pixels.
 
-## Load an Ad
-**:star:** By default, the auto-load ads mode is used and a load method does not need to be called.  
-If you use `LoadingManagerMode.Manual` then please call load after `manager.GetAdView()`.  
-Also you can use the load for cancel current impression and load next ad.
+Use the appropriate static methods on the ad size class to get an adaptive `AdSize` object.
 ```dart
-view.loadBanner();
+// Get adaptive size with width parameter:
+adSize = AdSize.getAdaptiveBanner(maxWidthDPI);
+// Get adaptive size in full screen width:
+adSize = AdSize.getAdaptiveBannerInScreen();
 ```
 
-## Ad Availability
-You can ask for the ad availability directly by calling the following function:
-```dart
-bool bannerLoaded = view.isBannerReady();
-```
-> <img alt="Issue" src="https://github.com/cleveradssolutions/.github/blob/main/badge/issue.svg"><br>
-
-## Display the Ad
-The newly created `AdView` has an inactive state.  
-When you are ready to show the ad on the screen, simply call the following method:
-```dart
-view.showBanner();
-```
-When you need to hide AdView from the user, just deactivate it:
-```dart
-view.hideBanner();
-```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> You can change the banner's activity even if it is not ready to be shown yet. When the ad is ready, banner will shown automatically.
+> [!WARNING]  
+> After changing the screen orientation, the banner should get a new size. Therefore, you should retrieve the size inside the `build()` function of your screen's widget to update the size when rebuilding the widget tree.
 
 ## Ad events
-To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. Listen for these events by registering a delegate for the appropriate event, as shown below.
+To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. To get lifecycle events of ad, you could extend `AdViewListener` class and pass it to `listener` property or use state of banner.
 
 ```dart
-view.setAdListener(BannerListener());
+// Pass listener to widget property
+BannerWidget(
+  listener: BannerListener(),
+);
+// OR pass listener to widget state
+bannerKey.currentState?.setAdListener(BannerListener());
 
 class BannerListener extends AdViewListener {
   @override
@@ -136,58 +111,67 @@ class BannerListener extends AdViewListener {
   }
 }
 ```
-> ⭐ Read more about event `OnImpression` with [Impression Level Data](Impression-Level-Data) and `AdMetaData`.  
+> [!NOTE]  
+> Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
-## Ad position
-The position where the banner ad should be placed. The `CAS.AdPosition` enum lists the valid ad position values.  
-By default, the banner ad is centered at the bottom.  
-Changing the position of a banner ad **does not destroy** the current banner or load a new one.  
-
-Change the banner position on screen using the following method:
+## Autoload Banner Ad
+A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
+If enabled, you do not need to call the `loadNextAd()` method from next section to load ads.  
+To disable autoload, simply pass `false` to `isAutoloadEnabled` property or using the following method:
 ```dart
-view.setBannerPosition(AdPosition.TopCenter);
+// Pass value to widget property
+BannerWidget(
+  isAutoloadEnabled: false,
+);
+// OR pass value to widget state
+bannerKey.currentState?.setAutoloadEnabled(false);
 ```
+By default disabled if global state `AdsSettings.loadingMode` is `LoadingManagerMode.Manual`.
+And changes will override global state of `AdsSettings.loadingMode` for specific Banner View.
 
-Use the `setBannerPosition(offsetX, offsetY)` for greater control over where a AdView is placed on screen than what's offered by `AdPosition` values.
+## Load Banner Ad
+You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad impression and load next ad.
 ```dart
-adView.setBannerPositionWithOffset(xOffsetInDP, yOffsetInDP);
+bannerKey.currentState?.loadNextAd();
 ```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> The top-left corner of the AdView will be positioned at the `x` and `y` values passed to the method, where the origin is the top-left of the screen.  
-The coordinates on the screen are determined not in pixels, but in Density-independent Pixels(DP).  
-> When the ad view is positioned using coordinates, the `adView.position` == `AdPosition.TopLeft`.
+> [!WARNING]  
+> Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
 
-## Ad Refresh rate
-An ad unit’s automatic refresh rate (in seconds) determines how often a new ad request is generated for that ad unit.  
-We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.  
+## Banner refresh rate
+An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
+We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Ad requests should not be made when the device screen is turned off.  
-
-Change the banner automatic refresh rate using the following method:
+If you want to use custom refresh interval, just pass seconds to `refreshInterval` property or use the following method:
 ```dart
-view.setBannerAdRefreshRate(refreshIntervalInSeconds);
+// Pass value to widget property
+BannerWidget(
+  refreshInterval: 30,
+);
+// OR pass value to widget state
+bannerKey.currentState?.setRefreshInterval(interval);
+// OR disable auto refresh ads
+bannerKey.currentState?.disableAdRefresh();
 ```
-Or disable automatic refresh ads with method:
+
+> [!NOTE]
+> - Ad requests should not be made when the device screen is turned off.
+> - The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
+
+## Check Ad Availability
+You can ask for the ad availability directly by calling the following function:
 ```dart
-view.disableBannerRefresh();
+bool bannerLoaded = bannerKey.currentState?.isAdReady();
 ```
 
-## Free ad memory
-If you no longer need the `AdView` with specific size, please call `IDisposable.Dispose()` to free memory.
-```cs
-view.disposeBanner();
-```
-
-After calling `Dispose()`, you can use [getAdView()](#ad-size) method to create a new view.
-
-> <img alt="Example" src="https://github.com/cleveradssolutions/.github/blob/main/badge/example.svg"><br>
-> - [HelloWorld example](https://github.com/cleveradssolutions/CAS-Unity-Sample/blob/master/Assets/SampleCSharp/CSharpSampleController.cs) — a minimal implementation of all ad formats 
+## Sample use case
+- [Flutter sample app](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/main.dart)
 
 ***
->  🔗 **Done! What’s Next?**  
+>  🔗 **Done! What’s Next?**
 >
+> - Test Your Integration
+>   - [Enabling test ads](Enabling-test-ads)
 > - Try another ad format:
+>   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
