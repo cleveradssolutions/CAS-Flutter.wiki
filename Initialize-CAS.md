@@ -118,4 +118,4 @@ CAS.settings.setTrialAdFreeInterval(secondsIn7Days);
 
 ***
 > 🔗 **Next**  
->  [Privacy Regulations](Privacy-Regulations)
+> [Privacy Regulations](Privacy-Regulations)

@@ -201,4 +201,4 @@ See the [HW acceleration](https://developer.android.com/guide/topics/graphics/ha
 
 ***
 > 🔗 **Next**
-> - [Interstitial Ad](Interstitial-Ads)
+> [Interstitial Ad](Interstitial-Ads)

@@ -167,4 +167,4 @@ App open ads help you monetize your app's loading screen, when the app first lau
 
 ***
 > 🔗 **Next**
-> - [Banner Ads](Banner-Ads)
+> [Banner Ads](Banner-Ads)

@@ -183,4 +183,4 @@ The table below gives you a variety of localizations that you can use at your di
 | Japanese (ja)   | お客様のデータは機密として保持され、より優れたパーソナライズされた広告エクスペリエンスを提供するためにのみ使用されます                                                                                   |
 ***
 > 🔗 **Next**  
->  [Initialization](Initialize-CAS)
+> [Initialization](Initialize-CAS)

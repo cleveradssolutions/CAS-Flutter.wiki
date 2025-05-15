@@ -157,4 +157,4 @@ While increasing the frequency of interstitial ads in your app might seem like a
 
 ***
 > 🔗 **Next**
-> - [Rewarded Ad](Rewarded-Ads)
+> [Rewarded Ad](Rewarded-Ads)

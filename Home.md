@@ -2,6 +2,6 @@ Include the [CAS.AI for Flutter plugin](https://pub.dev/packages/clever_ads_solu
 
 ***
 > 🔗 **Next**  
-> [Include Android](Include-Android)
-> [Include iOS](Include-iOS)
-> [Initialization](Initialize-CAS)
+> - [Include Android](Include-Android)
+> - [Include iOS](Include-iOS)
+> - [Initialization](Initialize-CAS)
