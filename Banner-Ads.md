@@ -1,21 +1,23 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
-***
+Banner ad units display rectangular ads that occupy a portion of an app's layout. They can refresh automatically after a set period of time. This means users view a new ad at regular intervals, even if they stay on the same screen in your app. They're also the simplest ad format to implement.
 
-- [Add to the widget tree](#add-to-the-widget-tree)
-- [Ad size](#ad-size)
-  - [Adaptive banners](#adaptive-banners)
-- [Ad events](#Ad-events)
-- [Autoload Banner Ad](#Autoload-Banner-Ad)
-- [Load Banner Ad](#Load-Banner-Ad)
-- [Banner refresh rate](#Banner-refresh-rate)
-- [Check Ad Availability](#Check-Ad-Availability)
-- [Sample use case](#Sample-use-case)
-***
+This guide shows you how to integrate banner ads from CAS into an Android app. Banner ads are displayed in CASBannerView objects, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
 
-Banner ads occupy a spot within an app's layout, either at the top or bottom of the device screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.
 
-This guide shows you how to integrate banner ads from CAS into a Flutter app. Banner ads are displayed in `BannerWidget` objects from module `CleverAdsSolutions`, so the first step toward integrating banner ads is to include a `BannerWidget` in your view hierarchy. This is typically done either with the widget tree.
+```mermaid
+flowchart TD
+
+A[isAutoloadEnabled] -->|auto| L((load))
+RI[RefreshInterval] -->|delay| L
+L -->|success| R([onAdViewLoaded])
+L -->|fail| F([onAdViewFailed])
+F -->|delay| A
+R --> RL[isLoaded]
+S((addView)) --> RL
+RL --> C([onAdViewClicked])
+RL -->|success| I([onAdImpression])
+RL -->|fail| A
+I --> RI
+```
 
 ## Add to the widget tree
 The first step toward displaying a banner is to place `BannerWidget` in the  widget tree where you'd like to display it. The easiest way to do this is to add one to the desired part of your widget layout. Here's an example showing how to add a `BannerWidget` in a Flutter application:
@@ -27,10 +29,8 @@ final GlobalKey<BannerWidgetState> _bannerKey = GlobalKey();
 Widget build(BuildContext context) {
   return BannerWidget(
     key: _bannerKey,
+    casId: _casId,
     size: AdSize.banner,
-    isAutoloadEnabled: true,
-    refreshInterval: 30,
-    listener: BannerListener(),
   );
 }
 ```
@@ -39,6 +39,14 @@ Note the following attributes:
 - `key` - Set the key to access the widget's state.
 - `size` - Set the ad size you'd like to use.\
 See the banner size section below for details.
+
+On create BannerWidget you should set CAS ID to the ad view:
+```dart
+BannerWidget(
+  casId: _casId,
+  ...
+);
+```
 
 ## Ad size
 | Size in dp (WxH) |     Description      |    Availability    |           AdSize            |
@@ -53,7 +61,7 @@ See the banner size section below for details.
 
 > ❕Typically, Smart Banners on phones have a `banner` size. Or on tablets a `leaderboard` size.
 
-### Adaptive banners
+### Adaptive Banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
 
@@ -65,24 +73,32 @@ When implementing adaptive banners in your app, keep the following points in min
 Use the appropriate static methods on the ad size class to get an adaptive `AdSize` object.
 ```dart
 // Get adaptive size with width parameter:
-adSize = AdSize.getAdaptiveBanner(maxWidthDPI);
+LayoutBuilder(builder: (_, BoxConstraints constraints) {
+  return BannerWidget(
+    size: AdSize.getAdaptiveBanner(constraints.maxWidth),
+    ...
+  );
+});
 // Get adaptive size in full screen width:
-adSize = AdSize.getAdaptiveBannerInScreen();
+BannerWidget(
+  size: AdSize.getAdaptiveBannerInScreen();
+  ...
+);
 ```
 
 > [!WARNING]  
 > After changing the screen orientation, the banner should get a new size. Therefore, you should retrieve the size inside the `build()` function of your screen's widget to update the size when rebuilding the widget tree.
 
-## Ad events
-To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. To get lifecycle events of ad, you could extend `AdViewListener` class and pass it to `listener` property or use state of banner.
-
+## Listen Ad events
+To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
+To use an `AdViewListener` with Banner View, call the `setAdListener()` method before loading the banner:
 ```dart
 // Pass listener to widget property
 BannerWidget(
   listener: BannerListener(),
 );
 // OR pass listener to widget state
-bannerKey.currentState?.setAdListener(BannerListener());
+_bannerKey.currentState?.setAdListener(BannerListener());
 
 class BannerListener extends AdViewListener {
   @override
@@ -114,64 +130,75 @@ class BannerListener extends AdViewListener {
 > [!NOTE]  
 > Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
-## Autoload Banner Ad
-A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
-If enabled, you do not need to call the `loadNextAd()` method from next section to load ads.  
-To disable autoload, simply pass `false` to `isAutoloadEnabled` property or using the following method:
+
+## Load Banner Ad
+Once the ad view is in place, the next step is to load an ad. That's done with the `load()` method in the `BannerWidgetState`class.
+```dart
+_bannerKey.currentState?.load();
+```
+
+### Autoload Ad mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.
 ```dart
 // Pass value to widget property
 BannerWidget(
   isAutoloadEnabled: false,
 );
 // OR pass value to widget state
-bannerKey.currentState?.setAutoloadEnabled(false);
+_bannerKey.currentState?.setAutoloadEnabled(false);
 ```
-By default disabled if global state `AdsSettings.loadingMode` is `LoadingManagerMode.Manual`.
-And changes will override global state of `AdsSettings.loadingMode` for specific Banner View.
+By default enabled.
 
-## Load Banner Ad
-You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad impression and load next ad.
-```dart
-bannerKey.currentState?.loadNextAd();
-```
-> [!WARNING]  
-> Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
+#### Ad refresh interval
+The ad view’s automatic refresh interval determines how often a new ad request is generated for that ad view. You have the option to set a custom refresh interval longer than 10 seconds or to disable the Automatic refresh option for the ad view.
 
-## Banner refresh rate
-An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
-We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
-
-If you want to use custom refresh interval, just pass seconds to `refreshInterval` property or use the following method:
+Change the banner automatic refresh interval using the following method:
 ```dart
 // Pass value to widget property
 BannerWidget(
   refreshInterval: 30,
 );
 // OR pass value to widget state
-bannerKey.currentState?.setRefreshInterval(interval);
-// OR disable auto refresh ads
-bannerKey.currentState?.disableAdRefresh();
+_bannerKey.currentState?.setRefreshInterval(interval);
+```
+
+We recommend using optimal automatic refresh interval 30 seconds, by default.
+
+To disable refresh ad use following method:
+```dart
+_bannerKey.currentState?.disableAdRefresh();
 ```
 
 > [!NOTE]
-> - Ad requests should not be made when the device screen is turned off.
-> - The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
+> - The automatic refresh occurs only if the banner is visible on screen.
+> - The `isAutoloadEnabled` has no effect on refreshing the banner ad.
 
-## Check Ad Availability
-You can ask for the ad availability directly by calling the following function:
+## Release ad resource
+It is important to `destroy()` loaded ads.
 ```dart
-bool bannerLoaded = bannerKey.currentState?.isAdReady();
+@override
+void dispose() {
+  _bannerKey.currentState?.dispose();
+  super.dispose();
+}
 ```
 
-## Sample use case
-- [Flutter sample app](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/main.dart)
+## Hardware acceleration for video ads
+In order for video ads to show successfully in your banner ad views, [hardware acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) must be enabled.
+
+Hardware acceleration is enabled by default, but some apps may choose to disable it. If this applies to your app, we recommend enabling hardware acceleration for Activity classes that use ads.
+
+If your app does not behave properly with hardware acceleration turned on globally, you can control it for individual activities as well. To enable or disable hardware acceleration, you can use the `android:hardwareAccelerated` attribute for the <[application](https://developer.android.com/guide/topics/manifest/application-element)> and <[activity](https://developer.android.com/guide/topics/manifest/activity-element)> elements in your **AndroidManifest.xml**. The following example enables hardware acceleration for the entire app but disables it for one activity:
+```xml
+<application android:hardwareAccelerated="true">
+    <!-- For activities that use ads, hardwareAcceleration should be true. -->
+    <activity android:hardwareAccelerated="true" />
+    <!-- For activities that don't use ads, hardwareAcceleration can be false. -->
+    <activity android:hardwareAccelerated="false" />
+</application>
+```
+See the [HW acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) guide for more information about options for controlling hardware acceleration. Note that individual ad views cannot be enabled for hardware acceleration if the Activity is disabled, so the Activity itself must have hardware acceleration enabled.
 
 ***
->  🔗 **Done! What’s Next?**
->
-> - Test Your Integration
->   - [Enabling test ads](Enabling-test-ads)
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
+> 🔗 **Next**
+> - [Interstitial Ad](Interstitial-Ads)

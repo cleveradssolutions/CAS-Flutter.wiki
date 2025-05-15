@@ -1,145 +1,160 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as between activities or during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
 
-- [Load an ad](#load-an-ad)
-- [Check the ad availability](#check-the-ad-availability)
-- [Ad Callback](#ad-callback)
-- [Show the ad](#show-the-ad)
-- [Minimum interval between impressions](#minimum-interval-between-impressions)
-- [Muted Ad sounds](#muted-ad-sounds)
-- [Some best practices](#some-best-practices)
-***
+This guide explains how to integrate interstitial ads into an Android app.
 
-Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as between activities or during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.  
+```mermaid
+flowchart TD
 
-This guide explains how to integrate interstitial ads into an Android app.  
-
-## Load an ad
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> By default, the **auto-load ads mode is used** and a load method does not need to be called.
-> Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
-
-Manual load Interstitial ads.  
-```dart
-manager.loadInterstitial();
+A[isAutoloadEnabled] -->|auto| L((load))
+L -->|success| R([onAdLoaded])
+L -->|fail| F([onAdFailedToLoad])
+F -->|delay| A
+R --> RL[isLoaded]
+S((show)) --> RL
+RL -->|success| SR([onAdShowed])
+RL -->|fail| SF([onAdFailedToShow])
+SR --> I([onAdImpression])
+SR --> C([onAdClicked])
+I --> D([onAdDismissed])
+D --> A
+SF --> A
 ```
 
-You can get a callback for the successful loading of the ads:  
+
+## Create Ad instance
+Ad instance can be initialized along with the widget state before `initState`.
 ```dart
-manager.setAdLoadCallback(LoadCallback());
+import 'package:clever_ads_solutions/clever_ads_solutions.dart';
 
-class LoadCallback extends AdLoadCallback {
-  @override
-  void onAdFailedToLoad(AdType adType, String? error) {
-    if (adType == AdType.Interstitial) {
-       // Interstitial failed to load with error 
-    }
-  }
+class _HomeScreenState extends State<HomeScreen> {
 
+  final _interstitial = CASInterstitial.create(_casId);
+  
   @override
-  void onAdLoaded(AdType adType) {
-    if (adType == AdType.Interstitial) {
-       // Interstitial loaded 
-    }
+  void initState() {
+    ...
   }
+```
+
+The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
+
+## Create Ad Content callback
+The `ScreenAdContentCallback` handles events related to displaying your `CASInterstitial`. Callbacks are called on the main thread. Before showing ad, make sure to `setContentCallback()`.
+
+```dart
+final ScreenAdContentCallback _adContentCallback = ScreenAdContentCallback(
+  onAdLoaded: (ad) {
+    // (Optional) Called when the ad content has been successfully loaded.
+  },
+  onAdFailedToLoad: (ad, error) {
+    // (Optional) Called when the ad content fails to load.
+  },
+  onAdShowed: (ad) {
+    // (Optional) Called when the ad content is successfully shown.  
+  },
+  onAdFailedToShow: (ad, error) {
+    // (Optional) Called when the ad content fails to show.  
+  },
+  onAdClicked: (ad) {
+    // (Optional) Called when the ad content is clicked by the user.  
+  },
+  onAdDismissed: (ad) {
+    // (Optional) Called when the ad content is dismissed.  
+  },
+);
+```
+
+> [!NOTE]
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
+> - Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> - When an error occurs during ad impression, executed the `onAdFailedToShow` only.  In this case the `onAdDismissed` will not be executed, since the impression is not considered successful.
+
+## Load Ad
+The next step is to fill out the `load()` method and handle the ad load callbacks.
+```dart
+@override
+void initState() {
+  _interstitial.contentCallback = _adContentCallback;
+  _interstitial.load();
 }
 ```
 
-## Check the ad availability
-You can ask for the ad availability directly by calling the following function:
-```java
-bool adLoaded = manager.isInterstitialReady();
-```
+You can use ad load calls to build up a cache of preloaded ads before you intend to show them, so that ads can be shown with zero latency when needed. Since ads expire after an hour, you should clear this cache and reload with new ads every hour.
 
-## Ad Callback
-The `AdCallback` handles events related to displaying your Interstitial ad.
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.
+
 ```dart
-class InterstitialListener extends AdCallback {
-  @override
-  void onClicked() {
-    // Called when ad is clicked
-  }
-
-  @override
-  void onClosed() {
-    // Called when ad is dismissed
-  }
-
-  @override
-  void onComplete() {
-    // Called when ad is completed
-  }
-
-  @override
-  void onImpression(AdImpression? adImpression) {
-    // Called when ad is paid.
-  }
-
-  @override
-  void onShowFailed(String? message) {
-     // Called when ad fails to show. 
-  }
-
-  @override
-  void onShown() {
-      // Called when ad is shown.
-  }
+@override
+void initState() {
+  _interstitial.contentCallback = _adContentCallback;
+  _interstitial.setAutoloadEnabled(true);
 }
 ```
+By default autoload disabled.
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> When an error occurs during ad impression, executed the `onShowFailed()` only.  
-> `onClosed()` in this case will not be executed, since the impression is not considered successful.
+## Show Ad
+Interstitial ads should be displayed during natural pauses in the flow of an app. Between levels of a game is a good example, or after the user completes a task. To show an interstitial, use the `show()` method.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Read more about event `onImpression` with [Impression level data](Impression-Level-Data).
-
-## Show the ad
-The `showInterstitial()` method requires `AdCallback` instances as arguments. 
-- `callback` The callback for Interstitial ad events.
 ```dart
-manager.showInterstitial(InterstitialListener());
+_interstitial.show();
 ```
+
+### Autoshow mode
+Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.
+```dart
+@override
+void initState() {
+  ...
+  _interstitial.setAutoshowEnabled(true);
+}
+```
+By default autoshow disabled.
 
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
-That the interval starts only after the Interstitial Ad **closes** `AdCallback.onClosed()`.
-During interval after ad closed, display attempts will fire event `AdCallback.onShowFailed()` with `AdError.CODE_INTERVAL_NOT_YET_PASSED`.  
+That the interval starts only after the Interstitial `onAdDismissed()`.
+During interval after ad closed, display attempts will fire event `onAdFailedToShow()` with `AdErrorCode.notPassedInterval`.
 
-You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```dart
-CAS.setInterstitialInterval(interval);
+_interstitial.setMinInterval(interval);
 ```
 
 If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
 ```dart
-CAS.restartInterstitialInterval(interval);
+_interstitial.restartInterval();
 ``` 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
-## Muted Ad sounds
+You can define a different interval for each ad instance. However, the countdown will always start from the moment any ad instance is closed within the session.
+
+## Mute Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
-Use this method only if your application has its own volume controls.  
+Use this method only if your application has its own volume controls.
 ```dart
-CAS.setMutedAdSounds(true)
+CAS.settings.setMutedAdSounds(true);
+```
+
+## Release ad resource
+It is important to `destroy()` loaded but not displayed ads.
+```dart
+@override
+void dispose() {
+  _interstitial.destroy();
+  super.dispose();
+}
 ```
 
 ## Some best practices
-- Consider whether interstitial ads are the right type of ad for your app.  
+#### Consider whether interstitial ads are the right type of ad for your app.
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, like sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.
-- Remember to pause the action when displaying an interstitial ad.  
+#### Remember to pause the action when displaying an interstitial ad.
 There are a number of different types of interstitial ads: text, image, video, and more. It's important to make sure that when your app displays an interstitial ad, it also suspends its use of some resources to allow the ad to take advantage of them. For example, when you make the call to display an interstitial ad, be sure to pause any audio output being produced by your app.
-- Allow for adequate loading time.  
-Just as it's important to make sure you display interstitial ads at an appropriate time, it's also important to make sure the user doesn't have to wait for them to load. Loading the ad in advance by calling `loadInterstitial()` before you intend to call `showInterstitial()` can ensure that your app has a fully loaded interstitial ad at the ready when the time comes to display one.
-- Don't flood the user with ads.  
+
+#### Allow for adequate loading time.
+Just as it's important to make sure you display interstitial ads at an appropriate time, it's also important to make sure the user doesn't have to wait for them to load. Loading the ad in advance by calling `load()` before you intend to call `show()` can ensure that your app has a fully loaded interstitial ad at the ready when the time comes to display one.
+#### Don't flood the user with ads.
 While increasing the frequency of interstitial ads in your app might seem like a great way to increase revenue, it can also degrade the user experience and lower clickthrough rates. Make sure that users aren't so frequently interrupted that they're no longer able to enjoy the use of your app.
 
 ***
->  🔗 **Done! What’s Next?**  
->  
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
+> 🔗 **Next**
+> - [Rewarded Ad](Rewarded-Ads)

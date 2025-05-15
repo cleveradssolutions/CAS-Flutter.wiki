@@ -8,15 +8,9 @@ manager = CAS
     .buildManager()
     .withMediationExtras('FB_dp', '');
 ```
-
-To enable LDU mode using geolocation, call `withMediationExtras` in a form like this:
-```dart
-    .withMediationExtras('FB_dp', 'LDU');
-```
-
 To enable LDU for users and specify user geography, call `withMediationExtras` in a form like this:
 ```dart
-    .withMediationExtras('FB_dp', 'LDU_1_1000');
+    .withMediationExtras('FB_dp', 'LDU');
 ```
 
 ## iOS Advertising Tracking Enabled for Audience Network
