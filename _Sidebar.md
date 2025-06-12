@@ -9,7 +9,7 @@
   - [Privacy Regulations](Privacy-Regulations)
   - [User Consent Flow](User-Consent-Flow)
   - [Test ads](Enabling-test-ads)
-- [Additional Network Steps](Additional-Meta-AudienceNetwork-steps)
+- Additional Network Steps
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
