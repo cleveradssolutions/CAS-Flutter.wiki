@@ -2,8 +2,6 @@
 - [Integration](Home)
 - [Include Android](Include-Android)
   - [Advanced integration](Include-Android-Advanced)
-  - [Google Play’s Families Policy](Google-Plays-Families-Policy)
-  - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Include iOS](Include-iOS)
   - [Advanced integration](Include-iOS-Advanced)
   - [AppStore data disclosure](AppStore-data-disclosure)
