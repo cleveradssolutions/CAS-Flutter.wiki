@@ -29,7 +29,7 @@ import 'package:clever_ads_solutions/clever_ads_solutions.dart';
 
 class _SplashScreenState extends State<HomeScreen> {
 
-  final _appOpenAd = CASInterstitial.create(_casId);
+  final _appOpenAd = CASAppOpen.create(_casId);
 
   @override
   void initState() {
