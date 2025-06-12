@@ -77,15 +77,6 @@ The source code for the script can be found in the repository [here](https://git
 > [!TIP]  
 > Instead of using the `casconfig.rb` script, you can manually complete [additional steps to configure your project](Manually-configure-project). (Not recommended)
 
-#### Swift Package Manager
-The CAS framework are not yet available on Swift Package Manager.
-
-#### Swift Package Manager
-The CAS framework are not yet available on Swift Package Manager.
-
-#### Manual download
-For projects where you cannot use CocoaPods during Xcode build, you need to manually collect all frameworks from the CAS Pod dependencies and add them to the project. Our script, which can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20PodFrameworks), will assist you with this process.
-
 ## CocoaPods
 Follow these steps to integrate CAS.AI framework with [CocoaPods](http://guides.cocoapods.org/using/getting-started.html).  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process.
 #### Open your project's Podfile
