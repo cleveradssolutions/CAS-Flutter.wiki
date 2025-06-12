@@ -15,13 +15,6 @@
 [DTExchange]: https://www.digitalturbine.com
 [Bigo]: https://www.adsbigo.com
 
-> :zap: Before you start  
-> Make sure you have correctly [set up the project](Home).
-***
-
-- [Automatically configure project](#automatically-configure-project)
-- [Import the CAS framework](#import-the-cas-framework)
-***
 
 | Prerequisites      |       |
 |--------------------|-------|
