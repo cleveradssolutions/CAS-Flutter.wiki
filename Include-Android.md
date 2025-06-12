@@ -15,15 +15,6 @@
 [DTExchange]: https://www.digitalturbine.com
 [Bigo]: https://www.adsbigo.com
 
-> :zap: Before you start  
-> Make sure you have correctly [set up the project](Home).
-***
-
-- [Integration CAS SDK](#Integration-CAS-SDK)
-- [Google Advertising Identifier](#Google-Advertising-Identifier)
-- [Mediated Networks](#Mediated-Networks)
-- [Optional permissions](#Optional-permissions)
-***
 
 | Prerequisites       |    |
 |---------------------|----|
