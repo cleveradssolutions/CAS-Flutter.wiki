@@ -2,7 +2,6 @@
 [Unity Ads]: https://unity.com/solutions/unity-ads
 [IronSource]: https://www.ironsrc.com
 [Kidoz]: https://kidoz.net
-[SuperAwesome]: https://www.superawesome.com
 [LiftoffMonetize]: https://liftoff.io
 [AppLovin]: https://www.applovin.com
 [InMobi]: https://www.inmobi.com
@@ -73,7 +72,7 @@ cas {
 
 #### Families Ads Solution
 Required for applications **directed exclusively at children**, in accordance with the [Google Play Families Policy](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en). Networks included:
-[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome]
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz]
 
 ```groovy
 cas {

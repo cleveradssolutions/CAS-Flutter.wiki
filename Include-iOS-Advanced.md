@@ -12,7 +12,6 @@ The following ad pods are available for monetization to everyone:
   pod 'CASMediationLiftoffMonetize'
   pod 'CASMediationInMobi'
   pod 'CASMediationKidoz'
-  pod 'CASMediationSuperAwesome'
   pod 'CASMediationMintegral'
   pod 'CASMediationChartboost'
   pod 'CASMediationDTExchange'

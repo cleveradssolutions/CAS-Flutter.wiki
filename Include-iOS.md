@@ -2,7 +2,6 @@
 [Unity Ads]: https://unity.com/solutions/unity-ads
 [IronSource]: https://www.ironsrc.com
 [Kidoz]: https://kidoz.net
-[SuperAwesome]: https://www.superawesome.com
 [LiftoffMonetize]: https://liftoff.io
 [AppLovin]: https://www.applovin.com
 [InMobi]: https://www.inmobi.com
@@ -98,7 +97,7 @@ pod 'CleverAdsSolutions-SDK/Optimal', '4.1.2'
 
 #### A Families Ads Solution
 Required for applications **directed exclusively at children** and fully compatible with the [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy). Networks included:  
-[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Chartboost], [DTExchange], [Kidoz].
 ```ruby
 pod 'CleverAdsSolutions-SDK/Families', '4.1.2'
 ```
