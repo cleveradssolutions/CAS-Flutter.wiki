@@ -17,7 +17,6 @@ cas {
         dtExchange = true  
         inMobi = true  
         kidoz = true  
-        superAwesome = true    
         mintegral = true  
         appLovin = true  
         audienceNetwork = true  
