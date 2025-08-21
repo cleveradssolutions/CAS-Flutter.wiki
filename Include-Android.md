@@ -28,7 +28,7 @@ In your module **(app-level)** Gradle file (usually `<project>/<app-module>/buil
 ```groovy
 plugins {
   id("com.android.application") // before CAS plugin
-  id("com.cleveradssolutions.gradle-plugin") version "4.2.0"
+  id("com.cleveradssolutions.gradle-plugin") version "4.3.0"
 }
 
 cas {
