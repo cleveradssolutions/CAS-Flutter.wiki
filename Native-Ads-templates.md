@@ -3,7 +3,7 @@ Native templates are code-complete views for your native ads, designed for fast 
 By default, if no `factoryId` is specified when loading a native ad, the standard CAS Template will be used to display the native ad content. Below is an example of how the CAS Template appears depending on the size of the `CASWidget`.
 
 1. If the height is greater than 500, a large native ad layout is used.
-<img height="600" alt="Image" src="https://github.com/user-attachments/assets/d4f60024-d821-464b-8b7f-5fd13fa92053" />
+<img height="500" alt="Image" src="https://github.com/user-attachments/assets/d4f60024-d821-464b-8b7f-5fd13fa92053" />
 
 2. If the height is greater than 200, a medium layout is used.
 <img width="300" alt="Image" src="https://github.com/user-attachments/assets/5794176e-7f94-424e-8b73-67f8c71a5abb" />
