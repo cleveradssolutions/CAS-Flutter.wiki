@@ -1,13 +1,26 @@
-Banner ad units display rectangular ads that occupy a portion of an app's layout. They can refresh automatically after a set period of time. This means users view a new ad at regular intervals, even if they stay on the same screen in your app. They're also the simplest ad format to implement.
+Banner Ad units display rectangular ads that occupy a portion of an app's layout. They can refresh automatically after a set period of time. This means users view a new ad at regular intervals, even if they stay on the same screen in your app. They're also the simplest ad format to implement.
 
-This guide shows you how to integrate banner ads from CAS into an Android app. Banner ads are displayed in CASBannerView objects, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
+Banner Ad management in Dart code is handled through the `CASBanner` class, which extends the shared `AdViewInstance` class used for all ads displayed in a widgets. The `AdViewInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. To display a `AdViewInstance` as a widget, you must instantiate an `CASWidget` for each ad instance. 
+
+CAS provides an option to enable `autoReload` to simplify your app logic. Before using the ad, you should decide whether to enable `autoReload`, or manually manage each ad loading cycle in your code. 
+
+When `autoReload` is enabled, a new ad will be automatically loaded after each display, and loading failures will trigger automatic retry attempts. 
+```dart
+final bool isAutoReloadEnabled = true;
+```
+
+Manual load mode (`autoReload: false` ) is useful when you only need to show a single ad per app screen, and the screens change frequently.  
+
+Also, banner ads support automatic refresh regardless of the `autoReload` setting.
+
+Below is a diagram showing the ad lifecycle and how `autoReload` and `refreshInterval` affects it.
 
 
 ```mermaid
 flowchart TD
 
-A[isAutoloadEnabled] -->|auto| L((load))
-RI[RefreshInterval] -->|delay| L
+A[isAutoReloadEnabled] -->|auto| L((load))
+RI[refreshInterval] -->|delay| L
 L -->|success| R([onAdViewLoaded])
 L -->|fail| F([onAdViewFailed])
 F -->|delay| A
@@ -19,185 +32,166 @@ RL -->|fail| A
 I --> RI
 ```
 
-## Add to the widget tree
-The first step toward displaying a banner is to place `BannerWidget` in the  widget tree where you'd like to display it. The easiest way to do this is to add one to the desired part of your widget layout. Here's an example showing how to add a `BannerWidget` in a Flutter application:
-
+## Get the Ad size
+To load a banner ad, you need to specify the ad size. To do this, choose one of the methods for obtaining an `AdSize` from the list below:
+1. **Adaptive banner** ads have a fixed aspect ratio for the maximum width. The adaptive size calculates the optimal height for that width with an aspect ratio similar to 320x50.
 ```dart
-final GlobalKey<BannerWidgetState> _bannerKey = GlobalKey();
-
-@override
-Widget build(BuildContext context) {
-  return BannerWidget(
-    key: _bannerKey,
-    casId: _casId,
-    size: AdSize.banner,
-  );
-}
+final double maxWidth = MediaQuery.of(context).size.width;
+final AdSize adSize = AdSize.getAdaptiveBanner(maxWidth);
+```
+2. **Inline banner** ads have a desired width and a maximum height, useful when you want to limit the banner's height. Inline banners are larger and taller compared to adaptive banners. They have variable height, including Medium Rectangle size, and can be as tall as the device screen.
+```dart
+final int width = MediaQuery.of(context).size.width.truncate();
+final int maxHeight = 400;
+final adSize = AdSize.getInlineBanner(width, maxHeight);
+```
+3. **Smart ad size** selects the optimal dimensions depending on the device type. For mobile devices, it returns 320x50, while for tablets, it returns 728x90. In the UI, these banners occupy the same amount of space regardless of device type.
+```dart
+final adSize = AdSize.getSmartBanner(context);
+```
+4. **Medium Rectangle** has a fixed size of 300x250.
+```dart
+final adSize = AdSize.mediumRectangle;
+```
+5. **Leaderboard** has a fixed size of 728x90 and is allowed on tablets only.
+```dart
+final adSize = AdSize.leaderboard;
+```
+6. **Standard banner** has a fixed size of 320x50 and is the minimum ad size.
+```dart
+final adSize = AdSize.banner;
 ```
 
-Note the following attributes:
-- `key` - Set the key to access the widget's state.
-- `size` - Set the ad size you'd like to use.\
-See the banner size section below for details.
-
-On create BannerWidget you should set CAS ID to the ad view:
+## Create Ad instance
+The following example creates and loads an banner ad:
 ```dart
-BannerWidget(
-  casId: _casId,
-  ...
-);
-```
-
-## Ad size
-| Size in dp (WxH) |     Description      |    Availability    |           AdSize            |
-|:----------------:|:--------------------:|:------------------:|:---------------------------:|
-|      320x50      |   Standard Banner    | Phones and Tablets |           banner            |
-|      728x90      |   IAB Leaderboard    |      Tablets       |         leaderboard         |
-|     300x250      | IAB Medium Rectangle | Phones and Tablets |       mediumRectangle       |
-| 320x50 or 728x90 |     Smart Banner     | Phones and Tablets |      getSmartBanner()       |
-| Full width x ≥32 |    Inline banner     | Phones and Tablets |      getInlineBanner()      |
-|     Adaptive     |   Adaptive banner    | Phones and Tablets |     getAdaptiveBanner()     |
-|     Adaptive     |   Adaptive banner    | Phones and Tablets | getAdaptiveBannerInScreen() |
-
-> ❕Typically, Smart Banners on phones have a `banner` size. Or on tablets a `leaderboard` size.
-
-### Adaptive Banners
-Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
-To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
-
-When implementing adaptive banners in your app, keep the following points in mind:
-- The adaptive banner sizes are designed to work best when using the full available width. In most cases, this will be the full width of the screen of the device in use. Be sure to take into account applicable safe areas.
-- The height is never larger than the lesser of 15% of the device's height or 90 density independent pixels and never smaller than 50 density independent pixels.
-- The width cannot be less than 300 density independent pixels.
-
-Use the appropriate static methods on the ad size class to get an adaptive `AdSize` object.
-```dart
-// Get adaptive size with width parameter:
-LayoutBuilder(builder: (_, BoxConstraints constraints) {
-  return BannerWidget(
-    size: AdSize.getAdaptiveBanner(constraints.maxWidth),
-    ...
-  );
-});
-// Get adaptive size in full screen width:
-BannerWidget(
-  size: AdSize.getAdaptiveBannerInScreen();
-  ...
-);
-```
-
-> [!WARNING]  
-> After changing the screen orientation, the banner should get a new size. Therefore, you should retrieve the size inside the `build()` function of your screen's widget to update the size when rebuilding the widget tree.
-
-## Listen Ad events
-To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
-To use an `AdViewListener` with Banner View, call the `setAdListener()` method before loading the banner:
-```dart
-// Pass listener to widget property
-BannerWidget(
-  listener: BannerListener(),
-);
-// OR pass listener to widget state
-_bannerKey.currentState?.setAdListener(BannerListener());
-
-class BannerListener extends AdViewListener {
-  @override
-  void onAdViewPresented() {
-    // Called when the ad presented.
-  }
-
-  @override
-  void onClicked() {
-    // Called when the user clicks on the Ad
-  }
-
-  @override
-  void onFailed(String? message) {
-    // Сalled when an error occurred with the ad.
-  }
-
-  @override
-  void onImpression(AdImpression? adImpression) {
-    // Called when the ad view did present for user with `AdMetaData` about the impression.
-  }
-
-  @override
-  void onLoaded() {
-    // Called when the ad loaded and ready to present.
+class BannerAdExampleState extends State<BannerAdExample> {
+  CASBanner? _bannerAd;
+  
+  void _loadAd(AdSize adSize) {
+    // Disposing of the current ad if there is one.
+    _bannerAd?.dispose();
+  
+    _bannerAd = CASBanner.createAndLoad( 
+      size: adSize,
+      autoReload: isAutoReloadEnabled, 
+      onAdLoaded: (AdViewInstance ad) { 
+        // Called when an ad is successfully loaded. 
+        print('$ad loaded');  
+      },  
+      onAdFailedToLoad: (AdInstance ad, AdError error) { 
+        // Called when an ad load failed. 
+        print('$ad failed to load: ${error.message}.'); 
+      }, 
+    ); 
   }
 }
 ```
-> [!NOTE]  
-> Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
+Ad content may take some time to load after creating an ad instance. To ensure the ad displays instantly when needed, create the ad instance in advance. Use the `onAdLoaded` callback to be notified when the ad is ready for display.
 
-## Load Banner Ad
-Once the ad view is in place, the next step is to load an ad. That's done with the `load()` method in the `BannerWidgetState`class.
+When using an `AdSize` based on screen width, you should recalculate the size whenever the device orientation changes and reload the banner ad to match the new layout.
 ```dart
-_bannerKey.currentState?.load();
+late Orientation _currentOrientation;
+
+@override  
+void didChangeDependencies() {  
+  super.didChangeDependencies();
+  MediaQueryData mediaQuery = MediaQuery.of(context);
+  _currentOrientation = mediaQuery.orientation;
+  
+  final double maxWidth = mediaQuery.size.width;
+  final AdSize adSize = ...;
+  _loadAd(adSize);
+}
 ```
 
-### Autoload Ad mode
-If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.
+When using a fixed ad size, it's enough to load the ad instance once in `initState()`.
 ```dart
-// Pass value to widget property
-BannerWidget(
-  isAutoloadEnabled: false,
-);
-// OR pass value to widget state
-_bannerKey.currentState?.setAutoloadEnabled(false);
-```
-By default enabled.
-
-#### Ad refresh interval
-The ad view’s automatic refresh interval determines how often a new ad request is generated for that ad view. You have the option to set a custom refresh interval longer than 10 seconds or to disable the Automatic refresh option for the ad view.
-
-Change the banner automatic refresh interval using the following method:
-```dart
-// Pass value to widget property
-BannerWidget(
-  refreshInterval: 30,
-);
-// OR pass value to widget state
-_bannerKey.currentState?.setRefreshInterval(interval);
+@override  
+void initState() {  
+  super.initState();  
+  
+  final AdSize adSize = ...;
+  _loadAd(adSize)  
+}
 ```
 
-We recommend using optimal automatic refresh interval 30 seconds, by default.
+## Ad refresh interval
+The automatic refresh interval determines how often a new ad request is generated. Once the interval elapses, a new ad will automatically load and display.  The interval countdown runs only while the ad is visible on screen. Set a custom refresh interval longer than 10 seconds, or 0 to disable refresh option. Default refresh interval is 30 seconds.
 
-To disable refresh ad use following method:
+Override the automatic refresh interval in `createAndLoad()` arguments:
 ```dart
-_bannerKey.currentState?.disableAdRefresh();
+    _bannerAd = CASBanner.createAndLoad( 
+      size: adSize,
+      autoReload: isAutoReloadEnabled, 
+      refreshInterval: 30,
+    );
+```
+
+## Ad  content callbacks
+`CASBanner` has several optional callbacks for the ad lifecycle. These callbacks can be set either as arguments in the `createAndLoad()` function or later via the properties of the ad instance.
+
+```dart
+    _bannerAd = CASBanner.createAndLoad( 
+      size: adSize,
+      autoReload: isAutoReloadEnabled, 
+      onAdLoaded: (AdViewInstance ad) { 
+        // Called when an ad is successfully loaded. 
+        print('$ad loaded');  
+      },  
+      onAdFailedToLoad: (AdInstance ad, AdError error) { 
+        // Called when an ad load failed. 
+        print('$ad failed to load: ${error.message}.'); 
+      }, 
+      onAdImpression: (AdInstance ad, AdContentInfo contentInfo) { 
+        // Called when an impression occurs on the ad.  
+        print('$ad impression');  
+      },  
+      onAdClicked: (AdInstance ad) {  
+        // Called when a click is recorded for an ad.
+        print('$ad clicked');  
+      },
+    ); 
 ```
 
 > [!NOTE]
-> - The automatic refresh occurs only if the banner is visible on screen.
-> - The `isAutoloadEnabled` has no effect on refreshing the banner ad.
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
 
-## Release ad resource
-It is important to `destroy()` loaded ads.
+
+## Show Ad Widget
+`CASWidget` inherits from Flutter's Widget class and can be used like any other widget.
 ```dart
-@override
-void dispose() {
-  _bannerKey.currentState?.dispose();
-  super.dispose();
+@override  
+Widget build(BuildContext context) {  
+  return CASWidget(ad: _bannerAd!);  
 }
 ```
+While the ad is loading, the widget will have a size of (1x1). When the ad loads, the widget will automatically adopt the selected size.
 
-## Hardware acceleration for video ads
-In order for video ads to show successfully in your banner ad views, [hardware acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) must be enabled.
+The size of the container in which you place your ad must be at least as large as the AdSize. Any padding effectively decreases the size of your container.
 
-Hardware acceleration is enabled by default, but some apps may choose to disable it. If this applies to your app, we recommend enabling hardware acceleration for Activity classes that use ads.
-
-If your app does not behave properly with hardware acceleration turned on globally, you can control it for individual activities as well. To enable or disable hardware acceleration, you can use the `android:hardwareAccelerated` attribute for the <[application](https://developer.android.com/guide/topics/manifest/application-element)> and <[activity](https://developer.android.com/guide/topics/manifest/activity-element)> elements in your **AndroidManifest.xml**. The following example enables hardware acceleration for the entire app but disables it for one activity:
-```xml
-<application android:hardwareAccelerated="true">
-    <!-- For activities that use ads, hardwareAcceleration should be true. -->
-    <activity android:hardwareAccelerated="true" />
-    <!-- For activities that don't use ads, hardwareAcceleration can be false. -->
-    <activity android:hardwareAccelerated="false" />
-</application>
+## Release ad resource
+Be sure to release ad resources if you’re no longer going to use the ad instance.
+```dart
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
 ```
-See the [HW acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) guide for more information about options for controlling hardware acceleration. Note that individual ad views cannot be enabled for hardware acceleration if the Activity is disabled, so the Activity itself must have hardware acceleration enabled.
+
+## Manual reload Ad
+When you want to manually control ad loading, use the `load()` function on the created ad instance to retry loading with the same configuration.
+```dart
+_bannerAd!.load();
+```
+
+## Complete example
+- [Adaptive banner ad example](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/adaptive_banner_example.dart)
+- [Inline banner ad example](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/inline_banner_example.dart)
+- [Multi banners ad example](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/multi_banners_example.dart)
+
 
 ***
 > 🔗 **Next**

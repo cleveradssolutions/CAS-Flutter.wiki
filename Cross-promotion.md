@@ -1,1 +1,0 @@
-Page migrated to [Advanced integration for Android](Include-Android-Advanced) and [Advanced integration for iOS](Include-iOS-Advanced)

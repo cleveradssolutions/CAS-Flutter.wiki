@@ -122,5 +122,5 @@ class NativeAdExampleState extends State<NativeAdExample> {
 ```
 
 ***
-> 🔗 **Next**
+> 🔗 **Next**  
 > Use native ads as described on the [Get Started page](Native-Ads).

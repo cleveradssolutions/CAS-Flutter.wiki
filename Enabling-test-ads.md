@@ -17,7 +17,7 @@ Test full-screen ads displays details of CAS integration and tips for solving er
 The enabled Debug Mode will display a lot of useful information for debugging about the states of the SDK with log tag `CAS`.    
 Disabled by default. Disabling Debug Mode may improve application performance.
 ```dart
-CAS.settings.setDebugMode(true);
+CASMobileAds.setDebugLoggingEnabled(true);
 ```
 
 > [!NOTE]  
@@ -29,11 +29,11 @@ The quickest way to enable testing is to use test ad mode. The test ad mode are 
 
 The easiest way to load test ads is to use:
 ```dart
-CAS.buildManager().withTestMode(true).build()
+CASMobileAds.initialize(
+    casId: _casId,
+    forceTestAds: kDebugMode || kProfileMode,,
+);
 ```
-
-> [!WARNING]  
-> Make sure you disable test ad mode and replace test manager ID with your own ad manager ID before publishing your app!
 
 ## Enable test devices
 If you want to do more rigorous testing with production-looking ads, you can now configure your device as a test device and use your own manager id. Test devices can either be added programmatically.
@@ -47,7 +47,10 @@ To get test ads on this device, set "12345678901234567890123456789012"
 3. Copy your alphanumeric test device ID to your clipboard.
 4. Modify your code to set the test device ID through add `TestDeviceIDs` before CAS manager initialize.
 ```dart
-CAS.settings.setTestDeviceIds({'12345678901234567890123456789012'});
+CASMobileAds.initialize(
+    casId: _casId,
+    testDeviceIds: ['12345678901234567890123456789012'],
+);
 ```
 > [!NOTE]  
 > Be sure to remove the code that sets these test devices before you release your app.

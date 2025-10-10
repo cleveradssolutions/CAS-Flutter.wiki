@@ -2,26 +2,34 @@ You can now easily tailor the way you serve your ads to fit a specific audience!
 You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according
 to the segment the user belongs to.
 
+### User ID
+The userID is a unique identifier supplied by your application and must be static for each user across sessions. 
+```dart
+CASMobileAds.targetingOptions.setUserID("user-hash-code");
+```
+
+> [!WARNING]  
+> Your userID should not contain any personally identifiable information such as  an email address, screen name, Android ID (AID), or Google Advertising ID (GAID).
+
 ### User Age
 Set user age. Limitation: 1-99. By default 0 is 'unknown'.
 
  ```dart
-CAS.targetingOptions.setAge(12);
+CASMobileAds.targetingOptions.setAge(12);
 ```
 
 ### User Gender
 Set targeting to user’s gender. Limitation: `unknown, male, female`.
 
  ```dart
-CAS.targetingOptions.setGender(Gender.male);
+CASMobileAds.targetingOptions.setGender(Gender.male);
 ```
 
 ### User Location
 Set the user's current location. Location data is not used to CAS; however, it may be used by third party ad networks.
 
  ```dart
-CAS.targetingOptions.setLocationLatitude(latitude);
-CAS.targetingOptions.setLocationLongitude(longitude);
+CASMobileAds.targetingOptions.setLocation(latitude: latitude, longitude: longitude);
 ```
 
 > [!WARNING]  
@@ -34,7 +42,7 @@ Collect from the device the latitude and longitude coordinated truncated to the 
 * Disabled by default.
 
  ```dart
-CAS.targetingOptions.setLocationCollectionEnabled(true);
+CASMobileAds.targetingOptions.setLocationCollectionEnabled(true);
 ```
 
 ### App Keywords
@@ -42,14 +50,14 @@ Set a list of keywords, interests, or intents related to your application. Words
 the current activity of the user for targeting purposes.
 
  ```dart
-CAS.targetingOptions.setKeywords(keywords);
+CASMobileAds.targetingOptions.setKeywords(keywords);
 ```
 
 ### App Content URL
 Set the content URL for a website whose content matches the app's primary content. This website content is used for targeting and brand safety purposes. Limitation: max URL length 512.
 
  ```dart
-CAS.targetingOptions.setContentUrl(contentUrl);
+CASMobileAds.targetingOptions.setContentUrl(contentUrl);
 ```
 
 

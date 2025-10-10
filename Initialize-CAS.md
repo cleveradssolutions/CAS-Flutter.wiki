@@ -1,60 +1,32 @@
-To begin, create a string constant with your `casId`. This constant will be needed when creating each ad format instance.
+Before loading ads, have your app initialize CAS Mobile Ads SDK by calling `CASMobileAds.initialize()`which initializes the SDK and returns a `Future` that finishes once initialization is complete. 
 
-If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cas.ai.
-- In a real app, it is important that you use your actual CAS ID.
-- If you just want to experiment or test the SDK, you can skip the configuration your project.
-
-<details>
-<summary>What is CAS ID?</summary>
-
-In most cases, a `casId` is the same as your Android application package name or your App Store ID. You can choose one, register and use it.
-- Android
-  - A [package name](https://developer.android.com/studio/build/application-id) uniquely identifies your app on the device and in the Google Play Store.
-  - The package name value is case-sensitive and is often referred to as an `APPLICATION_ID`.
-  - Find your app's package name in your module (app-level) Gradle file, usually `android/app/build.gradle` (example package name: `com.yourcompany.yourproject`).
-- iOS
-  - You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.
-
-</details>
+The `casId` is a unique identifier for the CAS content registered for your app on each platform.  
+You can use the value `demo` to force test ads mode on all devices if you haven't registered a `casId` yet.
 
 ```dart
 import 'package:clever_ads_solutions/clever_ads_solutions.dart';
+  
+void main() {  
 
-const String _casId = 'demo';
-
-class _HomeScreenState extends State<HomeScreen> implements OnDismissListener {
-
-  @override
-  void initState() {
-    super.initState();
-    _initialize();
-  }
+  String casId = Platform.isAndroid ? 'demo' : 'demo';
+  
+  CASMobileAds.initialize(  
+    casId: casId,  
+  ).then((InitializationStatus status) {  
+    if (status.error != null) {  
+      print('CAS Mobile Ads SDK initialization failed: ${status.error}');  
+    } else {  
+      print('CAS Mobile Ads SDK initialized in ${status.countryCode} country');  
+    }  
+  });  
+  
+  runApp(const MyApp());  
 }
 ```
 
-You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
+If `initialize()` method is not called, the first ad load automatically initializes the CAS Mobile Ads SDK with CAS Id defined in ad load arguments.
 
-```dart
-void _initialize() {
-  final builder = CAS
-      .buildManager()
-      .withCasId(_casId)
-      .withCompletionListener(_onCASInitialized);
-
-  builder.build();
-}
-
-void _onCASInitialized(InitConfig initConfig) {
-  // The CAS SDK initializes if the error is `null`
-  String? initErrorOrNull = initConfig.error;
-  String? userCountryISO2OrNull = initConfig.countryCode;
-
-  // True if the user is protected by GDPR or other regulations
-  bool protectionApplied = initConfig.isConsentRequired;
-}
-```
-
-The `onCASInitialized` listener may be called with an error. In this case, the SDK will attempt to reinitialize and the listener will be called again until the error is resolved.
+If an error occurs, the SDK will attempt automatic reinitialization internally. However, the `Future` will not be updated with subsequent `InitializationStatus`. For the most up-to-date `InitializationStatus`, call `initialize()` method again at a later time.
 
 > [!IMPORTANT]  
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
@@ -63,16 +35,21 @@ The `onCASInitialized` listener may be called with an error. In this case, the S
 ### Automatic user consent flow
 To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.
 
-The user will see the consent flow when your app initialize CAS SDK. When the user completes the flow, the SDK calls your initialization-completion handler.
+The user will see the consent flow when your app initializes the CAS SDK.  
+Once the user completes the flow, the `initialize` `Future` will complete.
 
-CAS consent flow is enabled by default. You can disable the consent flow by add disabled  ConsentFlow instance to `withConsentFlow()`:
+You can choose whether to `showConsentFormIfRequired` in the arguments of the `initialize()` method:
 ```dart
-builder.withConsentFlow(
-  ConsentFlow.create()
-);
+  CASMobileAds.initialize(  
+    casId: casId,  
+    showConsentFormIfRequired: true,
+    ...
+  ).then((InitializationStatus status) {  
+    if (status.consentFlowStatus == ConsentFlow.statusObtained) {  
+      print('CAS Mobile Ads SDK obtain user consent');  
+    } 
+  });  
 ```
-
-Make sure to apply all configurations before calling `builder.build()`.
 
 You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
 
@@ -82,40 +59,56 @@ You must wait until the user finishes the consent flow before you initialize thi
 ### Always test with test ads
 When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
 
-By default, CAS initializes mediation in live mode. To enable test ad mode, you should manually call `initializeCAS()` with the following option:
+By default, CAS initializes mediation in live mode. To enable test ad mode, you should manually set `forceTestAds` in the arguments of the `initialize()` method:
 ```dart
-builder.withTestMode(kDebugMode);
+  CASMobileAds.initialize(  
+    casId: casId,  
+    forceTestAds: kDebugMode || kProfileMode,
+    testDeviceIds: [
+        'Your test device ID'
+    ],
+    ...
+  )
 ```
+
+You can also test in release build by registering your device as a test device. Check the logs for your device's ID value.
 
 For more information about how the CAS.AI SDK's test ads work, see [Enable test ads](Enabling-test-ads)
 
-### Legacy support MediationManager
-We are not removing support for managing ads using `MediationManager` at this time, but we recommend migrating to the new `CASInterstitial` and `CASRewarded` components whenever possible.
+## Prohibition on Personal Information from Children
+Apps can be marked as child-directed or [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy) applicable through the CAS UI.  
 
-To continue using `MediationManager`, you still need to specify the ad formats you want to work with, just as before.
+If the app has knowledge of specific individuals as being COPPA-applicable, it should make use of the `targetAudience`parameter in the `initialize()` function.
 ```dart
-builder.withAdTypes(AdTypeFlags.interstitial | AdTypeFlags.rewarded);
+  CASMobileAds.initialize(  
+    casId: casId,  
+    audience: Audience.notChildren,
+    ...
+  )
 ```
-If your app no longer uses `MediationManager` for Interstitial and Rewarded formats, simply do not define any formats during initialization.
+
+If your app targets both children and older users, all ads that may be shown to children must comply with COPPA.  
+To ensure compliance, a **neutral age screen** must be implemented so that ads unsuitable for children are only shown to appropriate audiences.  
+A neutral age screen is a tool—such as an age gate—that verifies a user’s age without encouraging them to misrepresent it, and prevents children from accessing content not intended for them.
 
 ### Retrieve the Version Number
 To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
 ```dart
-final String sdkVersion = await CAS.getSDKVersion();
+String sdkVersion = await CAS.getSDKVersion();
 ```
 
 ### (Optional) Trial ad-free interval
-Set the time interval during which users can enjoy an ad-free experience while retaining access
-to Rewarded Ads and App Open Ads formats. This interval is defined from the moment of the initial
-app installation, in seconds. Within this interval, users enjoy privileged access to the
-application's features without intrusive advertisements.
+Defines the time interval, in seconds, starting from the moment of the initial app installation, during which users can use the application without ads being displayed while still retaining access to the Rewarded Ads format. Within this interval, users enjoy privileged access to the application's features without intrusive advertisements.  
 
 ```dart
 int secondsIn7Days = 604800;
-CAS.settings.setTrialAdFreeInterval(secondsIn7Days);
+CASMobileAds.setTrialAdFreeInterval(secondsIn7Days);
 ```
 
+## Complete example
+- [Initialize CASMobileAds example](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/main.dart)
 
 ***
 > 🔗 **Next**  
-> [Privacy Regulations](Privacy-Regulations)
+> - [User Consent Flow](User-Consent-Flow)
+> - [Enabling Test ads](Enabling-test-ads)

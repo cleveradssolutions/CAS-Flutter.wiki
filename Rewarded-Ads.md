@@ -1,11 +1,22 @@
-Rewarded ad units enable users to play games, take surveys, or watch videos to earn in-app rewards, such as coins, extra lives, or points.
+Rewarded ads let you offer users in-app items, such as continued gameplay, virtual currency, or other rewards, in exchange for their engagement with ads. Rewarded ads boost engagement because users receive a tangible benefit for their time.
 
-This guide explains how to integrate rewarded video ads into an Android app.
+Rewarded Ad management in Dart code is handled through the `CASRewarded` class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
+
+CAS provides an option to enable `autoReload` to simplify your app logic. Before using the ad, you should decide whether to enable `autoReload`, or manually manage each ad loading cycle in your code. 
+
+When `autoReload` is enabled, a new ad will be automatically loaded after each display, and loading failures will trigger automatic retry attempts. 
+```dart
+final bool isAutoReloadEnabled = true;
+```
+
+Manual load mode (`autoReload: false` ) is useful when you only need to show a single ad per app screen, and the screens change frequently.  
+
+Below is a diagram showing the ad lifecycle and how `autoReload` affects it.
 
 ```mermaid
 flowchart TD
 
-A[isAutoloadEnabled] -->|auto| L((load))
+A[isAutoReloadEnabled] -->|auto| L((load))
 L -->|success| R([onAdLoaded])
 L -->|fail| F([onAdFailedToLoad])
 F -->|delay| A
@@ -23,111 +34,120 @@ SF --> A
 
 
 ## Create Ad instance
-Ad instance can be initialized along with the widget state before `initState`.
+The following example creates and loads an rewarded video ad:
 ```dart
-import 'package:clever_ads_solutions/clever_ads_solutions.dart';
-
-class _HomeScreenState extends State<HomeScreen> {
-
-  final _rewarded = CASRewarded.create(_casId);
-
+class AppScreenState extends State<AppScreen> {
+  late CASRewarded _rewardedAd;
+  
   @override
   void initState() {
-    ...
+    super.initState();
+    
+    _rewardedAd = CASRewarded.createAndLoad( 
+      autoReload: isAutoReloadEnabled, 
+      onAdLoaded: (AdScreenInstance ad) { 
+        // Called when an ad is successfully loaded. 
+        print('$ad loaded');  
+      },  
+      onAdFailedToLoad: (AdInstance ad, AdError error) { 
+        // Called when an ad load failed. 
+        print('$ad failed to load: ${error.message}.'); 
+      }, 
+    ); 
   }
+}
 ```
 
-The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
+Ad content may take some time to load after creating an ad instance. To ensure the ad displays instantly when needed, create the ad instance in advance. Use the `onAdLoaded` callback to be notified when the ad is ready for display.
 
-## Create Ad Content callback
-The `com.cleveradssolutions.sdk.screen.ScreenAdContentCallback` handles events related to displaying your `CASRewarded`. Callbacks are called on the main thread. Before showing ad, make sure to `setContentCallback()`.
+CAS provides functionality to create and preload multiple ad instances in advance, ensuring uninterrupted sequential ad delivery. Mediation ads are loaded in order for each created instance.
+
+## Ad  content callbacks
+`CASRewarded` has several optional callbacks for the ad lifecycle. These callbacks can be set either as arguments in the `createAndLoad()` function or later via the properties of the ad instance.
 
 ```dart
-final ScreenAdContentCallback _adContentCallback = ScreenAdContentCallback(
-  onAdLoaded: (ad) {
-    // (Optional) Called when the ad content has been successfully loaded.
-  },
-  onAdFailedToLoad: (ad, error) {
-    // (Optional) Called when the ad content fails to load.
-  },
-  onAdShowed: (ad) {
-    // (Optional) Called when the ad content is successfully shown.  
-  },
-  onAdFailedToShow: (ad, error) {
-    // (Optional) Called when the ad content fails to show.  
-  },
-  onAdClicked: (ad) {
-    // (Optional) Called when the ad content is clicked by the user.  
-  },
-  onAdDismissed: (ad) {
-    // (Optional) Called when the ad content is dismissed.  
-  },
-);
+_rewardedAd.onAdFailedToShow = (AdInstance ad, AdError error) { 
+  // Called when the ad failed to show full screen content. 
+  print('$ad failed to show: ${error.message}.');  
+};  
+_rewardedAd.onAdShowed = (AdScreenInstance ad) {  
+  // Called when the ad showed the full screen content.
+  print('$ad showed');  
+};  
+_rewardedAd.onAdImpression = (AdInstance ad, AdContentInfo contentInfo) { 
+  // Called when an impression occurs on the ad. 
+  print('$ad impression');  
+};  
+_rewardedAd.onAdClicked = (AdInstance ad) {  
+  // Called when a click is recorded for an ad.
+  print('$ad clicked');  
+};  
+_rewardedAd.onAdDismissed = (AdScreenInstance ad) { 
+  // Called when the ad dismissed full screen content. 
+  print('$ad dismissed');  
+};
 ```
 
 > [!NOTE]
 > - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
-> - Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+>
 > - When an error occurs during ad impression, executed the `onAdFailedToShow` only.  In this case the `onAdDismissed` will not be executed, since the impression is not considered successful.
 
-## Load Ad
-The next step is to fill out the `load()` method and handle the ad load callbacks.
-```dart
-@override
-void initState() {
-  _rewarded.contentCallback = _adContentCallback;
-  _rewarded.load();
-}
-```
-
-You can use ad load calls to build up a cache of preloaded ads before you intend to show them, so that ads can be shown with zero latency when needed. Since ads expire after an hour, you should clear this cache and reload with new ads every hour.
-
-### Autoload mode
-If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.
-
-```dart
-@override
-void initState() {
-  _rewarded.contentCallback = _adContentCallback;
-  _rewarded.setAutoloadEnabled(true);
-}
-```
-By default autoload disabled.
-
 ## Show Ad
-When you show a rewarded ad, you will use an `OnRewardEarnedListener` object to handle reward for the user.
-
+Be sure to implement `onUserEarnedReward` callback and reward the user for watching an ad.  
+You can choose when to show the ad by calling `show()`:
 ```dart
-_rewarded.show(OnRewardEarnedListener(onUserEarnedReward: (ad) {
-  // Called when a user earns a reward from the ad.
-  // TODO: Reward the user
-}));
+_rewardedAd.onUserEarnedReward = (AdScreenInstance ad) {  
+  print('Reward the user for watching the $ad');  
+};
+_rewardedAd.show();
 ```
 
-## Extra fill Interstitial Ad
-Controls whether interstitial ads are shown as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `OnRewardEarnedListener` will still be triggered as if the user completed the rewarded video.
-This option is enabled by default. You can disable extra fill by following line:
-```dart
-_rewarded.setExtraFillInterstitialAdEnabled(false);
-```
+The `onUserEarnedReward` callback differs from `onAdDismissed` because the user might not fulfill the requirements to receive the reward even after watching the ad.
 
-## Mute Ad sounds
-Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
-Use this method only if your application has its own volume controls.
+If the ad is not ready at that moment, the `onAdFailedToShow` callback will be triggered with a reason provided in the `AdError`.
+
+You have the option to check `isLoaded` if it's required by your app's logic.
 ```dart
-CAS.settings.setMutedAdSounds(true);
+bool isAdLoaded = await _rewardedAd.isLoaded();
 ```
 
 ## Release ad resource
-It is important to `destroy()` loaded but not displayed ads.
+Be sure to release ad resources if you’re no longer going to use the ad instance.
 ```dart
-@override
-void dispose() {
-  _rewarded.destroy();
-  super.dispose();
-}
+  @override
+  void dispose() {
+    _rewardedAd.dispose();
+    super.dispose();
+  }
 ```
+It may be useful to store the ad instance in static memory for reuse across multiple screens. This way, you don't need to call `dispose()` and can show the already loaded ad without delay.
+
+## Manual reload Ad
+When you want to manually control ad loading, use the `load()` function on the created ad instance to retry loading with the same configuration.
+```dart
+_rewardedAd.load();
+```
+
+## Extra fill by Interstitial Ad
+CAS provides the option to load the interstitial ads as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `onUserEarnedReward` will still be triggered as if the user completed the rewarded video.
+```dart
+_rewardedAd = CASRewarded.createAndLoad(
+  extraFillByInterstitialAd: true,
+  ...
+)
+```
+
+## Mute Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for fullscreen ads. Use this method only if your application has its own volume controls (e.g., custom music or sound effect muting).
+```dart
+CASMobileAds.setAdSoundsMuted(true);
+```
+Not muted by default.
+
+## Complete example
+- [AppOpen ad example](https://github.com/cleveradssolutions/CAS-Flutter/blob/main/example/lib/main.dart#L189)
 
 ***
 > 🔗 **Next**  
-> [Targeting options](Targeting-options)
+> [Native Ad](Native-Ads)
