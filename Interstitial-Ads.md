@@ -1,6 +1,6 @@
 Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as between screens. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
 
-Interstitial Ad management in Dart code is handled through the `CASInterstitial` class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
+Interstitial Ad management in Dart code is handled through the [CASInterstitial](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/CASInterstitial-class.html) class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
 
 CAS provides an option to enable `autoReload` to simplify your app logic. Before using the ad, you should decide whether to enable `autoReload`, or manually manage each ad loading cycle in your code. 
 

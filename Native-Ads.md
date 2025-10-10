@@ -1,6 +1,6 @@
 Native ads are ad assets presented to users with UI components native to the platform. In coding terms, this means that when a native ad loads, your app receives a `NativeAdContent` object that contains its assets, and your app is then responsible for displaying them. Additionally, these ads can be customized to align with your app's visual design, ensuring they feel like a natural part of the content rather than intrusive advertisements.
 
-Native Ad management in Dart code is handled through the `CASNativeContent` class, which extends the shared `AdViewInstance` class used for all ads displayed in a widgets. The `AdViewInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. To display a `AdViewInstance` as a widget, you must instantiate an `CASWidget` for each ad instance. 
+Native Ad management in Dart code is handled through the [CASNativeContent](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/CASNativeContent-class.html) class, which extends the shared `AdViewInstance` class used for all ads displayed in a widgets. The `AdViewInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. To display a `AdViewInstance` as a widget, you must instantiate an `CASWidget` for each ad instance. 
 
 There are two ways to build native ads view in Flutter app:
 #### 1. Native templates 

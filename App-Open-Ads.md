@@ -1,6 +1,6 @@
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground. App open ads automatically show a small branding area so users know they're in your app.
 
-AppOpen Ad management in Dart code is handled through the `CASAppOpen` class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
+AppOpen Ad management in Dart code is handled through the [CASAppOpen](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/CASAppOpen-class.html) class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
 
 CAS provides an option to enable `autoReload` to simplify your app logic. Before using the ad, you should decide whether to enable `autoReload`, or manually manage each ad loading cycle in your code. 
 

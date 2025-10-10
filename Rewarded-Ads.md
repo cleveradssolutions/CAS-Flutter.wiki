@@ -1,6 +1,6 @@
 Rewarded ads let you offer users in-app items, such as continued gameplay, virtual currency, or other rewards, in exchange for their engagement with ads. Rewarded ads boost engagement because users receive a tangible benefit for their time.
 
-Rewarded Ad management in Dart code is handled through the `CASRewarded` class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
+Rewarded Ad management in Dart code is handled through the [CASRewarded](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/CASRewarded-class.html) class, which extends the shared `AdScreenInstance` class used for all fullscreen ads. The `AdScreenInstance` class, inherits from the base `AdInstance` class, which is common for all CAS ad formats. The `AdScreenInstance` is displayed as an `Overlay` on top of all app content and is positioned statically; therefore, it cannot be added to the Flutter widget tree.
 
 CAS provides an option to enable `autoReload` to simplify your app logic. Before using the ad, you should decide whether to enable `autoReload`, or manually manage each ad loading cycle in your code. 
 

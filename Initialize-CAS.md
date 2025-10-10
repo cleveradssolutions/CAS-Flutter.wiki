@@ -1,4 +1,4 @@
-Before loading ads, have your app initialize CAS Mobile Ads SDK by calling `CASMobileAds.initialize()`which initializes the SDK and returns a `Future` that finishes once initialization is complete. 
+Before loading ads, have your app initialize CAS Mobile Ads SDK by calling [CASMobileAds.initialize()](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/CASMobileAds/initialize.html) which initializes the SDK and returns a `Future` that finishes once initialization is complete. 
 
 The `casId` is a unique identifier for the CAS content registered for your app on each platform.  
 You can use the value `demo` to force test ads mode on all devices if you haven't registered a `casId` yet.

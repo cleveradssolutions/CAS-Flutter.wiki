@@ -115,7 +115,18 @@ void _showPrivacyOptionsForm() {
 ```
 
 ## Debug geography
-The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `debugGeography` argument. 
+The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the [PrivacyGeography](https://pub.dev/documentation/clever_ads_solutions/latest/clever_ads_solutions/PrivacyGeography.html) enum. 
+
+Specify it in the SDK initialization arguments, and the setting will be applied only for test sessions.
+```dart
+CASMobileAds.initialize(  
+  casId: casId,  
+  forceTestAds: kDebugMode,
+  debugPrivacyGeography: PrivacyGeography.europeanEconomicArea,
+)
+```
+
+If you're showing the Consent Flow manually, define the `debugGeography` creation argument, and the setting will remain active even for production sessions. Leave it set to `.unknown` to allow the system to determine the user's geography automatically.
 ```dart
 ConsentFlow.create(  
   debugGeography: kDebugMode  
@@ -123,10 +134,6 @@ ConsentFlow.create(
       : PrivacyGeography.unknown,  
 ).showIfRequired();
 ```
-Leave it set to `PrivacyGeography.unknown` to allow the system to determine the user's geography automatically.
-
-> [!WARNING]  
-> Do not override `debugGeography` in production. 
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.
