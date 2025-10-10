@@ -11,9 +11,9 @@
 
 ### Ad formats
 - [App Open Ad](App-Open-Ads)
-- [Banner Ad](Banner-Ads)
 - [Interstitial Ad](Interstitial-Ads)
 - [Rewarded Ad](Rewarded-Ads)
+- [Banner Ad](Banner-Ads)
 - [Native Ad](Native-Ads)
   - [Native templates](Native-Ads-templates)
   - [Android setup](Native-Ads-Android-Setup)
