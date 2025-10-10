@@ -87,7 +87,6 @@ _interstitialAd.onAdDismissed = (AdScreenInstance ad) {
 
 > [!NOTE]
 > - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
->
 > - When an error occurs during ad impression, executed the `onAdFailedToShow` only.  In this case the `onAdDismissed` will not be executed, since the impression is not considered successful.
 
 ## Show Ad
