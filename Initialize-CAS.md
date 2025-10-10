@@ -32,7 +32,7 @@ If an error occurs, the SDK will attempt automatic reinitialization internally. 
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 
-### Automatic user consent flow
+## Automatic user consent flow
 To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.
 
 The user will see the consent flow when your app initializes the CAS SDK.  
@@ -56,7 +56,7 @@ You must wait until the user finishes the consent flow before you initialize thi
 > [!NOTE]  
 > Read more about "Privacy options button" and "Debug geography" on [CAS User Consent Flow page](User-Consent-Flow)
 
-### Always test with test ads
+## Always test with test ads
 When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
 
 By default, CAS initializes mediation in live mode. To enable test ad mode, you should manually set `forceTestAds` in the arguments of the `initialize()` method:
@@ -91,13 +91,13 @@ If your app targets both children and older users, all ads that may be shown to 
 To ensure compliance, a **neutral age screen** must be implemented so that ads unsuitable for children are only shown to appropriate audiences.  
 A neutral age screen is a tool—such as an age gate—that verifies a user’s age without encouraging them to misrepresent it, and prevents children from accessing content not intended for them.
 
-### Retrieve the Version Number
+## (Optional) Retrieve the Version Number
 To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
 ```dart
 String sdkVersion = await CAS.getSDKVersion();
 ```
 
-### (Optional) Trial ad-free interval
+## (Optional) Trial ad-free interval
 Defines the time interval, in seconds, starting from the moment of the initial app installation, during which users can use the application without ads being displayed while still retaining access to the Rewarded Ads format. Within this interval, users enjoy privileged access to the application's features without intrusive advertisements.  
 
 ```dart

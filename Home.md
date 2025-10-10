@@ -24,7 +24,7 @@ import 'package:clever_ads_solutions/clever_ads_solutions.dart';
 ## Platform specific setup
 To monetize your app using CAS.AI mediation, in addition to importing the package, you need to configure your Android and iOS projects by using the **CAS Gradle plugin** for Android and a **Ruby CAS script** for iOS.  
 
-#### Android CAS Gradle plugin
+### Android CAS Gradle plugin
 The CAS Android SDK provide a Gradle Plugin to simplify and automate certain integration steps.
 Our plugin will automatically add mediated network dependencies to your project, which you configure in an `cas { }` block.
 
@@ -43,7 +43,7 @@ cas {
 > [!NOTE]  
 > Make sure to update the CAS Gradle plugin version whenever you update the CAS Flutter package. The CASGradle plugin version matches the version of [the CAS Android SDK](https://github.com/cleveradssolutions/CAS-Android/releases). For detailed setup instructions, visit [the CAS Android repository](https://github.com/cleveradssolutions/CAS-Android/wiki#integration-options).
 
-#### iOS Ruby CAS Script
+### iOS Ruby CAS Script
 The Ruby script performs automatic configuration of your iOS project. To apply it, follow the steps outlined below.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.1.0.1/casconfig.rb)  
 2. Place the script in ios app directory `<project>/ios`
@@ -70,7 +70,7 @@ If you just want to experiment or test the SDK, you can skip the configuration y
 > [!NOTE]  
 > Repeat the script before every update of the app to make sure you are using up-to-date configurations. For more details about the script and its updates, visit [the CAS iOS repository🔗](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20XCodeConfig).
 
-#### iOS Cocoapods
+### iOS Cocoapods
 The `<project>/ios/Podfile` is a specification that describes the dependencies of your iOS project. 
 All CAS frameworks are hosted and distributed through their own source repository. Please add CAS source repository url to the beginning of the Podfile:
 ```ruby
@@ -94,7 +94,7 @@ CAS.AI SDK offers three integration paths. Choose one based on your app’s targ
 If you're unsure which solution best fits your application, please contact your account manager.
 
 Check the details of the ad network adapters supported by CAS.AI Mediation in the [Android repository](https://github.com/cleveradssolutions/CAS-Android/tree/master/Adapters#casai-mediation-adapters) and [iOS repository](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Adapters#casai-mediation-adapters) tables.
-#### Optimal Ads Solution
+### Optimal Ads Solution
 Recommended for **most applications** targeting a **general or mixed audience**. Includes a broad set of stable, high-performance networks.
 
 Android build.gradle:
@@ -109,7 +109,7 @@ iOS Podfile:
 pod 'CleverAdsSolutions-SDK/Optimal', '4.3.0'
 ```
 
-#### Families Ads Solution
+### Families Ads Solution
 Required for applications **directed exclusively at children**, in accordance with the [Google Play Families Policy](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en) and fully compatible with the [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy).
 
 Android build.gradle:
@@ -123,7 +123,7 @@ iOS Podfile:
 pod 'CleverAdsSolutions-SDK/Families', '4.3.0'
 ```
 
-#### Choice networks
+### Choice networks
 Advanced publishers familiar with ad network integrations can configure their own set of adapters. For detailed instructions on how to integrate specific adapters into your app, refer to the [Android wiki page](https://github.com/cleveradssolutions/CAS-Android/wiki/Mediated-Networks) and the [iOS wiki page](https://github.com/cleveradssolutions/CAS-iOS/wiki/Mediated-Networks).
 
 ## Advertising Identifier
