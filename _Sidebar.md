@@ -1,5 +1,5 @@
-> [!TIP]  
-> We've moved!  
+> [!IMPORTANT]  
+> **We've moved!**  
 > Visit the updated [CAS.AI docs](https://docs.page/cleveradssolutions/docs/Flutter).
 
 - [Integration](Home)
